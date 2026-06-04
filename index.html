@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regenesis — Investor Deck 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E0E0C;--paper:#F5F2EB;--cream:#EDE9DE;--gold:#B8922A;--gold-l:#D4AE5A;--rust:#8B3A1F;--sage:#3D5A45;--slate:#2C3E4A;--muted:#7A7569;--border:rgba(14,14,12,0.12);--border-s:rgba(14,14,12,0.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#1a1814;font-family:'Instrument Sans',sans-serif;overflow:hidden}
+#shell{position:fixed;inset:0;display:flex;flex-direction:column}
+#deck{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease;transform:translateY(20px);overflow:hidden}
+.slide.active{opacity:1;pointer-events:all;transform:translateY(0)}
+.slide.exit{opacity:0;transform:translateY(-20px)}
+#nav{height:44px;background:#0E0E0C;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;border-top:1px solid rgba(184,146,42,.3)}
+.brand{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:500;color:var(--gold);letter-spacing:.18em;text-transform:uppercase}
+#nav button{background:none;border:1px solid rgba(255,255,255,.15);color:#ccc;width:28px;height:28px;border-radius:4px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+#nav button:hover{border-color:var(--gold);color:var(--gold)}
+#counter{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)}
+#pbar{position:absolute;bottom:44px;left:0;height:2px;background:var(--gold);transition:width .4s ease;z-index:100}
+.bg-ink{background:var(--ink)}.bg-paper{background:var(--paper)}.bg-cream{background:var(--cream)}.bg-slate{background:var(--slate)}
+.bg-gf{background:linear-gradient(135deg,#1a1410 0%,#2d1f0a 50%,#1a1410 100%)}
+.full{width:100%;height:100%}.pad{padding:44px 56px}.col{display:flex;flex-direction:column}.row{display:flex;flex-direction:row}
+.flex1{flex:1}.gap8{gap:8px}.gap16{gap:16px}.gap24{gap:24px}.gap32{gap:32px}
+.vcenter{align-items:center}.jbetween{justify-content:space-between}.center{display:flex;align-items:center;justify-content:center}
+.mb8{margin-bottom:8px}.mb16{margin-bottom:16px}.mb24{margin-bottom:24px}.mb32{margin-bottom:32px}.mta{margin-top:auto}
+.od{color:var(--paper)}.ol{color:var(--ink)}
+.td{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.05}
+.th{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1}
+.tlabel{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.tbody{font-family:'Instrument Sans',sans-serif;font-size:14px;line-height:1.65}
+.tsm{font-family:'Instrument Sans',sans-serif;font-size:12px;line-height:1.55}
+.tnum{font-family:'Cormorant Garamond',serif;font-weight:300;letter-spacing:-.02em}
+.gold{color:var(--gold)}.goldl{color:var(--gold-l)}.muted{color:var(--muted)}
+.rule{height:1px;background:var(--border)}.ruled{height:1px;background:rgba(245,242,235,.12)}
+.ruleg{height:1px;background:linear-gradient(to right,var(--gold),transparent)}
+.snb{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:.1em;border:1px solid rgba(184,146,42,.4);padding:3px 8px;border-radius:2px;display:inline-block}
+.tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:2px;display:inline-block;font-weight:500}
+.tg{background:rgba(184,146,42,.12);color:var(--gold-l);border:1px solid rgba(184,146,42,.3)}
+.tp{background:rgba(245,242,235,.08);color:rgba(245,242,235,.55);border:1px solid rgba(245,242,235,.18)}
+.ti{background:rgba(14,14,12,.07);color:var(--muted);border:1px solid var(--border)}
+.ts{background:rgba(61,90,69,.14);color:#7AAF8A;border:1px solid rgba(61,90,69,.3)}
+.tr{background:rgba(139,58,31,.14);color:#D4785A;border:1px solid rgba(139,58,31,.3)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
+.g53{display:grid;grid-template-columns:5fr 3fr;gap:28px}
+.g32{display:grid;grid-template-columns:3fr 2fr;gap:28px}
+.card{border:1px solid var(--border);padding:18px 22px;background:white}
+.cardd{border:1px solid rgba(255,255,255,.1);padding:18px 22px;background:rgba(255,255,255,.03)}
+.fi{padding:12px 16px;border-left:2px solid var(--gold);background:rgba(184,146,42,.05);margin-bottom:8px}
+.fir{border-left-color:#C55533;background:rgba(197,85,51,.05)}
+.fig{border-left-color:#5A8A68;background:rgba(90,138,104,.05)}
+.dl{width:36px;height:1px;background:var(--gold);margin:14px 0}
+.sbar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sbl{width:110px;font-size:11px;font-family:'DM Mono',monospace}
+.sbw{flex:1;height:3px;background:#eee;border-radius:2px;overflow:hidden}
+.sbf{height:100%;border-radius:2px;background:var(--gold)}
+.sbv{font-size:11px;font-family:'DM Mono',monospace;color:var(--gold);width:32px;text-align:right}
+.pcard{border:1px solid var(--border-s);padding:22px;position:relative;overflow:hidden;background:white}
+.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--gold),transparent)}
+.invrow{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.itier{font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;border-radius:2px;text-transform:uppercase;letter-spacing:.09em;flex-shrink:0;width:44px;text-align:center}
+.t1{background:rgba(184,146,42,.18);color:var(--gold-l)}.t2{background:rgba(90,138,104,.14);color:#7AAF8A}.t3{background:rgba(255,255,255,.06);color:rgba(255,255,255,.38)}
+.certb{display:inline-flex;align-items:center;font-family:'DM Mono',monospace;font-size:10px;padding:4px 9px;border-radius:2px;border:1px solid rgba(90,138,104,.35);color:#7AAF8A;background:rgba(90,138,104,.06);margin:2px}
+.urd{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+.upct{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--gold);line-height:1;min-width:52px}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.dotg{background:#5A8A68}.dotgold{background:var(--gold)}.dotr{background:#C55533}.dotm{background:var(--muted)}
+</style>
+</head>
+<body>
+<div id="shell">
+<div id="deck">
+<div id="pbar"></div>
+
+<!-- S01 COVER -->
+<div class="slide active bg-ink od" id="s1">
+<div class="full pad col jbetween">
+  <div class="row jbetween vcenter"><span class="tlabel gold" style="letter-spacing:.2em">REGENESIS</span><span class="snb">01 / 50</span></div>
+  <div>
+    <div class="tlabel mb8" style="color:rgba(245,242,235,.38)">Investor Presentation · Pre-Seed 2025</div>
+    <div class="td od" style="font-size:70px;max-width:760px">Bioactive Ingredient<br><em style="color:var(--gold-l)">Platform</em></div>
+    <div class="dl"></div>
+    <div class="tbody od muted" style="max-width:500px;margin-top:6px">Окисленный декстран нового поколения — одна молекула для дерматологии, косметики, ветеринарии и функционального питания.</div>
+  </div>
+  <div class="row jbetween vcenter">
+    <div><div class="tlabel mb8" style="color:rgba(245,242,235,.28)">Конфиденциально</div><div class="tsm od muted">Только для потенциальных инвесторов</div></div>
+    <div class="row gap8"><span class="tag tg">Pre-Seed</span><span class="tag tp">1,5–3 млн руб</span></div>
+  </div>
+</div>
+</div>
+
+<!-- S02 EXEC SUMMARY -->
+<div class="slide bg-paper ol" id="s2">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24">
+    <div><div class="tlabel gold mb8">Executive Summary</div><div class="th" style="font-size:38px">Суть за 60 секунд</div></div>
+    <span class="snb">02 / 50</span>
+  </div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="fi"><div class="tlabel mb8 gold">Что мы делаем</div><div class="tbody">Производим биосырьё на основе окисленного декстрана (OxD) с доказанным действием в дерматологии. Малосерийное производство уже запущено.</div></div>
+      <div class="fi fig"><div class="tlabel mb8" style="color:#5A8A68">Доказательства</div><div class="tbody">3 задокументированных кейса: псориаз скальпа, экзема рук, возрастная кожа лица. Лабораторные данные. Производство активно.</div></div>
+      <div class="fi"><div class="tlabel mb8 gold">Стратегия</div><div class="tbody">Ingredient Platform: продаём сырьё B2B → дерматология → ветеринария → медицина → функциональное питание.</div></div>
+    </div>
+    <div class="col gap16">
+      <div class="g2">
+        <div class="card center col" style="text-align:center;padding:18px"><div class="tnum" style="font-size:44px;color:var(--gold)">5</div><div class="tlabel muted">целевых рынков</div></div>
+        <div class="card center col" style="text-align:center;padding:18px"><div class="tnum" style="font-size:44px;color:var(--gold)">3</div><div class="tlabel muted">клин. кейса</div></div>
+      </div>
+      <div class="card"><div class="tlabel mb8 muted">Запрос</div><div class="tnum" style="font-size:34px">1,5–3 млн руб</div><div class="tsm muted">Pre-Seed · SAFE · cap 25–30 млн руб</div></div>
+      <div class="card"><div class="tlabel mb8 muted">Команда</div><div class="tsm" style="line-height:1.9">CEO — Илья (инвестор, строительство)<br>BD Director — Белковец В.С. (biotech B2B)<br>CMO — Андреева А. (маркетинг 25 лет)</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S03 CH1 DIVIDER -->
+<div class="slide bg-gf od center" id="s3">
+<div class="col center" style="text-align:center;gap:18px">
+  <div class="tlabel" style="color:rgba(184,146,42,.55);letter-spacing:.2em">Глава I</div>
+  <div class="td od" style="font-size:62px">Проблема</div>
+  <div class="ruleg" style="width:70px;margin:0 auto"></div>
+  <div class="tbody od muted" style="max-width:420px;text-align:center">Почему рынку биоактивных ингредиентов нужно новое решение прямо сейчас</div>
+  <span class="snb" style="margin-top:18px">03 / 50</span>
+</div>
+</div>
+
+<!-- S04 MARKET PAIN -->
+<div class="slide bg-ink od" id="s4">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Проблема рынка</div><div class="th od" style="font-size:38px">Разрыв между спросом<br>и <em style="color:var(--gold-l)">предложением</em></div></div><span class="snb">04 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g3 flex1">
+    <div class="col gap8"><span class="tag tr mb16">Дерматология</span><div class="tnum od" style="font-size:54px">68%</div><div class="tsm od muted">пациентов с хронической экземой и псориазом не достигают устойчивой ремиссии на стандартных препаратах (WHO 2023)</div></div>
+    <div class="col gap8" style="border-left:1px solid rgba(255,255,255,.08);padding-left:18px"><span class="tag tg mb16">Косметика B2B</span><div class="tnum od" style="font-size:54px">$5.4B</div><div class="tsm od muted">глобальный рынок активных косм. ингредиентов. CAGR 6,8% до 2030. Дефицит «чистых» биоактивных решений. (GVR 2024)</div></div>
+    <div class="col gap8" style="border-left:1px solid rgba(255,255,255,.08);padding-left:18px"><span class="tag ts mb16">Ветеринария</span><div class="tnum od" style="font-size:54px">40%</div><div class="tsm od muted">домашних животных страдают дерматозами. Специализированных биоактивных ингредиентов для vet-сегмента практически нет.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- S05 EXISTING SOLUTIONS -->
+<div class="slide bg-paper ol" id="s5">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Существующие решения</div><div class="th" style="font-size:38px">Почему текущие ингредиенты <em style="color:#8B3A1F">недостаточны</em></div></div><span class="snb">05 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col">
+      <div style="display:grid;grid-template-columns:1fr 72px 80px 72px;gap:8px;align-items:center;margin-bottom:8px">
+        <div class="tlabel muted">Ингредиент</div><div class="tlabel muted" style="text-align:center">$/кг</div><div class="tlabel muted" style="text-align:center">Multi-рынок</div><div class="tlabel muted" style="text-align:center">Bio-clean</div>
+      </div>
+      <div class="rule" style="margin-bottom:4px"></div>
+      <div style="display:grid;grid-template-columns:1fr 72px 80px 72px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)"><div class="tbody">Гиалуроновая к-та</div><div class="tsm muted" style="text-align:center">500–2000</div><div style="text-align:center;color:#C55533">✗</div><div style="text-align:center;color:#5A8A68">✓</div></div>
+      <div style="display:grid;grid-template-columns:1fr 72px 80px 72px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)"><div class="tbody">CMC</div><div class="tsm muted" style="text-align:center">15–80</div><div style="text-align:center;color:#C55533">✗</div><div style="text-align:center;color:#C55533">✗</div></div>
+      <div style="display:grid;grid-template-columns:1fr 72px 80px 72px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)"><div class="tbody">PRP</div><div class="tsm muted" style="text-align:center">процедура</div><div style="text-align:center;color:#C55533">✗</div><div style="text-align:center;color:#BA7517">~</div></div>
+      <div style="display:grid;grid-template-columns:1fr 72px 80px 72px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)"><div class="tbody">Кортикостероиды</div><div class="tsm muted" style="text-align:center">низкая</div><div style="text-align:center;color:#C55533">✗</div><div style="text-align:center;color:#C55533">✗</div></div>
+      <div style="display:grid;grid-template-columns:1fr 72px 80px 72px;gap:8px;align-items:center;padding:10px 8px;background:rgba(184,146,42,.06);margin-top:4px"><div class="tbody" style="font-weight:600">OxD — Regenesis</div><div class="tsm" style="text-align:center;color:var(--gold)">TBD</div><div style="text-align:center;color:#5A8A68">✓</div><div style="text-align:center;color:#5A8A68">✓</div></div>
+    </div>
+    <div class="col gap16">
+      <div class="card flex1 col">
+        <div class="tlabel mb16 muted">Матрица позиционирования</div>
+        <svg viewBox="0 0 260 200" width="100%" style="max-height:170px">
+          <line x1="20" y1="190" x2="20" y2="10" stroke="#ccc" stroke-width="1"/>
+          <line x1="20" y1="190" x2="250" y2="190" stroke="#ccc" stroke-width="1"/>
+          <text x="5" y="150" font-size="8" fill="#999" transform="rotate(-90,5,150)">Широта применения</text>
+          <text x="130" y="205" font-size="8" fill="#999" text-anchor="middle">Цена (↑ дороже)</text>
+          <circle cx="200" cy="35" r="6" fill="rgba(180,180,180,.4)" stroke="#aaa"/><text x="210" y="39" font-size="8" fill="#999">HA</text>
+          <circle cx="75" cy="155" r="6" fill="rgba(180,180,180,.4)" stroke="#aaa"/><text x="85" y="159" font-size="8" fill="#999">CMC</text>
+          <circle cx="160" cy="90" r="6" fill="rgba(180,180,180,.4)" stroke="#aaa"/><text x="170" y="94" font-size="8" fill="#999">PRP</text>
+          <circle cx="70" cy="38" r="9" fill="rgba(184,146,42,.25)" stroke="#B8922A" stroke-width="1.5"/>
+          <text x="83" y="42" font-size="8" fill="#B8922A" font-weight="bold">OxD</text>
+          <text x="83" y="53" font-size="7" fill="#B8922A">Regenesis</text>
+        </svg>
+        <div class="tsm muted" style="margin-top:8px">Единственный ингредиент: доступный + мульти-рынок</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S06 THE GAP -->
+<div class="slide bg-slate od" id="s6">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Рыночный разрыв</div><div class="th od" style="font-size:38px">Белое пятно,<br>которое мы <em style="color:var(--gold-l)">занимаем</em></div></div><span class="snb">06 / 50</span></div>
+  <div class="ruled mb32"></div>
+  <div class="g3 flex1">
+    <div class="cardd col gap8"><div class="tlabel" style="color:rgba(245,242,235,.38)">Проблема 1</div><div class="th od" style="font-size:20px;margin-top:6px">Нет единого bio-ingredient для нескольких отраслей</div><div class="tsm od muted" style="margin-top:8px">Каждая индустрия ищет решение независимо, хотя механизм общий — барьерная функция и воспаление.</div></div>
+    <div class="cardd col gap8"><div class="tlabel" style="color:rgba(245,242,235,.38)">Проблема 2</div><div class="th od" style="font-size:20px;margin-top:6px">«Зелёные» ингредиенты дороги или неэффективны</div><div class="tsm od muted" style="margin-top:8px">Bio/organic статус — либо маркетинг, либо цена $500+/кг без мульти-рынка.</div></div>
+    <div class="cardd col gap8" style="border-color:rgba(184,146,42,.3)"><div class="tlabel gold">Возможность</div><div class="th od" style="font-size:20px;margin-top:6px;color:var(--gold-l)">OxD закрывает оба разрыва</div><div class="tsm od muted" style="margin-top:8px">Биополимер. Биоразлагаем. Доступная сырьевая база. Мульти-отраслевое применение. Уже работает.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- S07 CH2 DIVIDER -->
+<div class="slide bg-gf od center" id="s7">
+<div class="col center" style="text-align:center;gap:18px">
+  <div class="tlabel" style="color:rgba(184,146,42,.55);letter-spacing:.2em">Глава II</div>
+  <div class="td od" style="font-size:62px">Технология</div>
+  <div class="ruleg" style="width:70px;margin:0 auto"></div>
+  <div class="tbody od muted" style="max-width:420px;text-align:center">Окисленный декстран: молекула, механизм и производство</div>
+  <span class="snb" style="margin-top:18px">07 / 50</span>
+</div>
+</div>
+
+<!-- S08 WHAT IS OxD -->
+<div class="slide bg-paper ol" id="s8">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Молекула</div><div class="th" style="font-size:38px">Что такое окисленный декстран</div></div><span class="snb">08 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g53 flex1">
+    <div class="col gap16">
+      <div class="fi"><div class="tlabel mb8 gold">Исходное сырьё</div><div class="tbody">Декстран — природный полисахарид микробного происхождения. Хорошо изученная молекула с историей в медицине (кровезаменители, вакцины).</div></div>
+      <div class="fi fig"><div class="tlabel mb8" style="color:#5A8A68">Модификация</div><div class="tbody">Контролируемое окисление периодатом натрия вводит альдегидные группы (-CHO). Степень окисления и MW — ключевые параметры нашего know-how.</div></div>
+      <div class="fi"><div class="tlabel mb8 gold">Результат</div><div class="tbody">OxD — реакционноспособный биополимер с кросс-сшивкой белков кожи. Создаёт биосовместимые матрицы в дерме и эпидермисе.</div></div>
+    </div>
+    <div class="col gap16">
+      <div class="card">
+        <div class="tlabel mb16 muted">Свойства OxD</div>
+        <div class="sbar ol"><div class="sbl">Биосовместимость</div><div class="sbw"><div class="sbf" style="width:95%"></div></div><div class="sbv">95%</div></div>
+        <div class="sbar ol"><div class="sbl">Биоразлагаемость</div><div class="sbw"><div class="sbf" style="width:100%"></div></div><div class="sbv">100%</div></div>
+        <div class="sbar ol"><div class="sbl">Доступность сырья</div><div class="sbw"><div class="sbf" style="width:90%"></div></div><div class="sbv">высок.</div></div>
+        <div class="sbar ol"><div class="sbl">Non-animal origin</div><div class="sbw"><div class="sbf" style="width:100%;background:#5A8A68"></div></div><div class="sbv" style="color:#5A8A68">✓</div></div>
+      </div>
+      <div class="card"><div class="tlabel mb8 muted">Форматы</div><div class="tsm">Порошок · Гель · Раствор<br>Объёмы для конечных продуктов: 15–400 мл</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S09 MECHANISM -->
+<div class="slide bg-ink od" id="s9">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Механизм действия</div><div class="th od" style="font-size:38px">Как OxD работает<br><em style="color:var(--gold-l)">на клеточном уровне</em></div></div><span class="snb">09 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g2 flex1">
+    <div class="col">
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)">
+        <div class="tnum od" style="font-size:30px;color:var(--gold);min-width:28px;line-height:1">1</div>
+        <div><div class="tlabel mb8 goldl">Барьерная функция</div><div class="tsm od muted">Альдегидные группы OxD реагируют с аминогруппами белков рогового слоя. Укрепляет эпидермальный барьер, снижает TEWL.</div></div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)">
+        <div class="tnum od" style="font-size:30px;color:var(--gold);min-width:28px;line-height:1">2</div>
+        <div><div class="tlabel mb8 goldl">Противовоспаление</div><div class="tsm od muted">Снижение провоспалительных цитокинов (IL-6, TNF-α). Модуляция макрофагального ответа. Виден по редукции эритемы в кейсах.</div></div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:14px 0">
+        <div class="tnum od" style="font-size:30px;color:var(--gold);min-width:28px;line-height:1">3</div>
+        <div><div class="tlabel mb8 goldl">Гидратация и регенерация</div><div class="tsm od muted">Гидрофильная природа декстранового скелета — депо влаги в дерме. Ускоряет эпителизацию, поддерживая клеточную матрицу.</div></div>
+      </div>
+    </div>
+    <div class="col gap16" style="border-left:1px solid rgba(255,255,255,.08);padding-left:28px">
+      <div class="tlabel mb16" style="color:rgba(184,146,42,.55)">OxD vs Гиалуроновая кислота</div>
+      <div style="display:grid;grid-template-columns:1fr 55px 55px;gap:8px;margin-bottom:6px"><div class="tlabel" style="color:rgba(255,255,255,.3)">Параметр</div><div class="tlabel" style="color:rgba(255,255,255,.3);text-align:center">HA</div><div class="tlabel gold" style="text-align:center">OxD</div></div>
+      <div class="ruled" style="margin-bottom:4px"></div>
+      <div style="display:grid;grid-template-columns:1fr 55px 55px;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div class="tsm od muted">Барьерная функция</div><div style="text-align:center;color:#ccc">✓</div><div style="text-align:center;color:var(--gold)">✓✓</div></div>
+      <div style="display:grid;grid-template-columns:1fr 55px 55px;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div class="tsm od muted">Противовоспаление</div><div style="text-align:center;color:#ccc">~</div><div style="text-align:center;color:var(--gold)">✓✓</div></div>
+      <div style="display:grid;grid-template-columns:1fr 55px 55px;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div class="tsm od muted">Multi-industry</div><div style="text-align:center;color:#C55533">✗</div><div style="text-align:center;color:var(--gold)">✓</div></div>
+      <div style="display:grid;grid-template-columns:1fr 55px 55px;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div class="tsm od muted">Себестоимость</div><div style="text-align:center;color:#C55533;font-size:12px">$$$$</div><div style="text-align:center;color:var(--gold);font-size:12px">$$</div></div>
+      <div style="display:grid;grid-template-columns:1fr 55px 55px;gap:8px;padding:8px 0"><div class="tsm od muted">Non-animal</div><div style="text-align:center;color:#C55533">✗</div><div style="text-align:center;color:var(--gold)">✓</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S10 PRODUCTION -->
+<div class="slide bg-cream ol" id="s10">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Производство</div><div class="th" style="font-size:38px">Синтез и масштабирование</div></div><span class="snb">10 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="fi"><div class="tlabel mb8 gold">Текущий статус</div><div class="tbody">Малосерийное производство запущено. Синтез отработан. Лабораторный batch стабилен.</div></div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)"><div class="tnum" style="font-size:36px;color:var(--gold);min-width:36px;line-height:1">1</div><div><div class="tlabel mb8 muted">Синтез</div><div class="tsm muted">Растворение декстрана. Добавление NaIO₄. Температура 4–25°C, pH 5–7.</div></div></div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)"><div class="tnum" style="font-size:36px;color:var(--gold);min-width:36px;line-height:1">2</div><div><div class="tlabel mb8 muted">Очистка</div><div class="tsm muted">Диализ / ультрафильтрация. Контроль степени окисления (альдегидное число).</div></div></div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0"><div class="tnum" style="font-size:36px;color:var(--gold);min-width:36px;line-height:1">3</div><div><div class="tlabel mb8 muted">Стандартизация</div><div class="tsm muted">Контроль MW, вязкости, pH, стерильности. Лиофилизация или фасовка в раствор.</div></div></div>
+    </div>
+    <div class="col gap16">
+      <div class="card">
+        <div class="tlabel mb16 muted">Масштабируемость (относительно сейчас)</div>
+        <div style="display:flex;align-items:flex-end;gap:16px;height:120px;margin-bottom:12px">
+          <div class="col vcenter" style="text-align:center;gap:4px"><div style="width:36px;height:28px;background:rgba(184,146,42,.2);border:1px solid var(--gold);border-radius:2px"></div><div class="tsm muted">Сейчас</div><div class="tsm gold">кг</div></div>
+          <div style="flex:1;height:1px;border-top:1px dashed var(--border);margin-bottom:20px"></div>
+          <div class="col vcenter" style="text-align:center;gap:4px"><div style="width:36px;height:60px;background:rgba(184,146,42,.35);border:1px solid var(--gold);border-radius:2px"></div><div class="tsm muted">12 мес</div><div class="tsm gold">10×</div></div>
+          <div style="flex:1;height:1px;border-top:1px dashed var(--border);margin-bottom:20px"></div>
+          <div class="col vcenter" style="text-align:center;gap:4px"><div style="width:36px;height:110px;background:var(--gold);border-radius:2px"></div><div class="tsm muted">36 мес</div><div class="tsm gold">100×</div></div>
+        </div>
+        <div class="tsm muted">Синтез линейно масштабируем. Стандартное лабораторное оборудование на ранних стадиях.</div>
+      </div>
+      <div class="card"><div class="tlabel mb8 muted">Сырьевые зависимости</div><div class="tsm" style="line-height:1.9">Декстран — доступен глобально<br>NaIO₄ — стандартный реагент, РФ + Китай<br>Локализация — Новосибирск / СПб</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S11 CLINICAL EVIDENCE -->
+<div class="slide bg-ink od" id="s11">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Клинические наблюдения</div><div class="th od" style="font-size:38px">Доказательства<br><em style="color:var(--gold-l)">эффективности OxD</em></div></div><span class="snb">11 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g3 flex1">
+    <div class="col gap8"><span class="tag tr mb16">Кейс 1</span><div class="th od" style="font-size:20px">Псориаз скальпа</div><div class="dl"></div><div class="tsm od muted" style="line-height:1.8">Выраженные бляшки, воспаление, шелушение<br><br>Применение: наружно, 2×/день<br><br>Период: несколько недель<br><br>Результат: значительное снижение воспалительных элементов, восстановление кожного покрова</div><div class="mta" style="padding-top:10px;border-top:1px solid rgba(255,255,255,.1)"><div class="tlabel" style="color:rgba(255,255,255,.28)">Фото</div><div class="tsm goldl">До / После — приложение</div></div></div>
+    <div class="col gap8" style="border-left:1px solid rgba(255,255,255,.08);padding-left:18px"><span class="tag tg mb16">Кейс 2</span><div class="th od" style="font-size:20px">Экзема / дерматит рук</div><div class="dl"></div><div class="tsm od muted" style="line-height:1.8">Хронический дерматит, эритема, трещины<br><br>Применение: крем на основе OxD<br><br>Период: несколько недель<br><br>Результат: редукция воспалительной реакции, восстановление барьерной функции</div><div class="mta" style="padding-top:10px;border-top:1px solid rgba(255,255,255,.1)"><div class="tlabel" style="color:rgba(255,255,255,.28)">Фото</div><div class="tsm goldl">До / После — приложение</div></div></div>
+    <div class="col gap8" style="border-left:1px solid rgba(255,255,255,.08);padding-left:18px"><span class="tag ts mb16">Кейс 3</span><div class="th od" style="font-size:20px">Возрастная кожа лица</div><div class="dl"></div><div class="tsm od muted" style="line-height:1.8">Возрастные изменения, снижение тургора<br><br>Применение: наружно, регулярно<br><br>Период: май → октябрь 2025 (5 месяцев)<br><br>Результат: улучшение тона и упругости, снижение выраженности возрастных изменений</div><div class="mta" style="padding-top:10px;border-top:1px solid rgba(255,255,255,.1)"><div class="tlabel" style="color:rgba(255,255,255,.28)">Фото</div><div class="tsm goldl">До / После — приложение</div></div></div>
+  </div>
+</div>
+</div>
+
+<!-- S12 EVIDENCE ROADMAP -->
+<div class="slide bg-paper ol" id="s12">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Дорожная карта доказательств</div><div class="th" style="font-size:38px">От наблюдений к<br><em style="color:var(--gold)">клиническому протоколу</em></div></div><span class="snb">12 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="fi fir"><div class="tlabel mb8" style="color:#C55533">Текущее ограничение</div><div class="tsm">Фото без стандартизированного протокола. Нет измеряемых биомаркеров (TEWL, EASI, IGA). Малая выборка n=3.</div></div>
+      <div class="fi fig"><div class="tlabel mb8" style="color:#5A8A68">Что есть сейчас</div><div class="tsm muted">Лаб. данные по составу и безопасности. Задокументированные кейсы с временными метками. Реальный эффект, видимый визуально.</div></div>
+    </div>
+    <div class="col gap8">
+      <div class="tlabel mb16 muted">Clinical Evidence Roadmap</div>
+      <div style="padding:10px 0;border-bottom:1px solid var(--border)"><div class="row gap8 vcenter mb8"><div class="dot dotgold"></div><div class="tlabel gold">Q3 2025 — Мини-исследование</div></div><div class="tsm muted">n=15–20. Открытое наблюдательное. Измерения: TEWL, EASI/PASI, визуальная шкала. Партнёр: кафедра дерматологии НГМУ или частная клиника.</div></div>
+      <div style="padding:10px 0;border-bottom:1px solid var(--border)"><div class="row gap8 vcenter mb8"><div class="dot dotg"></div><div class="tlabel" style="color:#5A8A68">Q4 2025 — Study Report</div></div><div class="tsm muted">Оформление результатов. Публикация или депонирование. Якорный документ для B2B переговоров.</div></div>
+      <div style="padding:10px 0"><div class="row gap8 vcenter mb8"><div class="dot dotm"></div><div class="tlabel muted">2026 — Контролируемое исследование</div></div><div class="tsm muted">n=50+. При Seed-финансировании. Публикация в рецензируемом журнале.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S13 IP STRATEGY -->
+<div class="slide bg-slate od" id="s13">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Интеллектуальная собственность</div><div class="th od" style="font-size:38px">IP стратегия:<br><em style="color:var(--gold-l)">от know-how к патенту</em></div></div><span class="snb">13 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="cardd"><div class="tlabel mb8" style="color:rgba(245,242,235,.4)">Текущий moat</div><div class="tsm od muted">Know-how синтеза: степень окисления 20–40%, MW-диапазон 10–500 кДа, оптимальные условия реакции. Малосерийное производство.</div></div>
+      <div class="cardd" style="border-color:rgba(197,85,51,.35)"><div class="tlabel mb8" style="color:#C55533">Критический риск</div><div class="tsm od muted">OxD как класс известен с 1950-х. Без патента конкурент скопирует после раскрытия TDS. Нужна немедленная заявка.</div></div>
+    </div>
+    <div class="col gap8">
+      <div class="tlabel mb16" style="color:rgba(184,146,42,.55)">IP Roadmap</div>
+      <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="tlabel gold" style="min-width:70px">Q4 2025</div><div class="tsm od muted">Патент РФ: «Способ получения OxD с заданными параметрами для применения в дерматологии». Защита: MW + степень окисления + условия.</div></div>
+      <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="tlabel gold" style="min-width:70px">Q2 2026</div><div class="tsm od muted">PCT-заявка: EAPO, ЕС, ОАЭ. Защита применения в ветеринарии.</div></div>
+      <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="tlabel gold" style="min-width:70px">2026+</div><div class="tsm od muted">Портфель: функциональное питание. Trade secret на производство. ТУ как барьер входа.</div></div>
+      <div style="padding:10px 12px;background:rgba(184,146,42,.07);border:1px solid rgba(184,146,42,.2);margin-top:8px"><div class="tsm od goldl">До подачи патента — минимальное раскрытие. TDS только под NDA.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S14 CH3 DIVIDER -->
+<div class="slide bg-gf od center" id="s14">
+<div class="col center" style="text-align:center;gap:18px">
+  <div class="tlabel" style="color:rgba(184,146,42,.55);letter-spacing:.2em">Глава III</div>
+  <div class="td od" style="font-size:62px">Платформа</div>
+  <div class="ruleg" style="width:70px;margin:0 auto"></div>
+  <div class="tbody od muted" style="max-width:420px;text-align:center">Одна молекула — пять рынков — кратный мультипликатор</div>
+  <span class="snb" style="margin-top:18px">14 / 50</span>
+</div>
+</div>
+
+<!-- S15 PLATFORM OVERVIEW -->
+<div class="slide bg-paper ol" id="s15">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Ingredient Platform</div><div class="th" style="font-size:38px">Один ингредиент —<br><em style="color:var(--gold)">пять рынков</em></div></div><span class="snb">15 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1">
+    <div style="grid-column:1/3;display:grid;grid-template-rows:1fr 1fr;gap:12px">
+      <div class="fi" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px"><div><span class="tag tg mb16" style="display:inline-block">Стадия 1 · сейчас</span><div class="th" style="font-size:20px">Косметика B2C</div><div class="tsm muted" style="margin-top:6px">Готовые продукты, доказательства эффекта, cash flow на старте.</div></div><div style="border-left:1px solid var(--border);padding-left:14px"><span class="tag ts mb16" style="display:inline-block">Стадия 2 · 12–18 мес</span><div class="th" style="font-size:20px">B2B Ingredient</div><div class="tsm muted" style="margin-top:6px">Продажа сырья производителям. GM 65–75%. Основной источник дохода.</div></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="card"><span class="tag ti mb8" style="display:inline-block">Стадия 3 · 24 мес</span><div class="th" style="font-size:18px">Pet Market</div><div class="tsm muted" style="margin-top:4px">Косметика для животных: шампуни, гели при дерматозах.</div></div>
+        <div class="card"><span class="tag ti mb8" style="display:inline-block">Стадия 4 · 30 мес</span><div class="th" style="font-size:18px">Ветеринария</div><div class="tsm muted" style="margin-top:4px">Vet-препараты при дерматозах. Регуляторный путь проще медицины.</div></div>
+      </div>
+    </div>
+    <div class="col gap12">
+      <div class="card flex1"><span class="tag ti mb8" style="display:inline-block">Стадия 5 · 36+ мес</span><div class="th" style="font-size:18px">Медицина / Фарма</div><div class="tsm muted" style="margin-top:6px">Медизделия, терапия псориаза/экземы. Требует Росздравнадзора и КИ.</div></div>
+      <div class="card flex1"><span class="tag ti mb8" style="display:inline-block">Стадия 6 · 48+ мес</span><div class="th" style="font-size:18px">Функц. питание</div><div class="tsm muted" style="margin-top:6px">Нутрицевтики. Долгосрочный потенциал при накоплении safety data.</div></div>
+      <div style="padding:10px;background:rgba(184,146,42,.06);border:1px solid rgba(184,146,42,.18)"><div class="tlabel mb8 gold">Стратегический смысл</div><div class="tsm muted">Ingredient platform = 8–15×. Cosm. brand = 2–3×.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S16 TAM SAM SOM -->
+<div class="slide bg-ink od" id="s16">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Размер рынка</div><div class="th od" style="font-size:38px">TAM / SAM / SOM</div></div><span class="snb">16 / 50</span></div>
+  <div class="ruled mb32"></div>
+  <div class="row gap32 flex1 vcenter">
+    <div class="col flex1 gap16">
+      <div style="padding:18px;border:1px solid rgba(184,146,42,.3);background:rgba(184,146,42,.04)"><div class="tlabel mb8" style="color:rgba(184,146,42,.55)">TAM</div><div class="tnum od" style="font-size:60px">$6–8B</div><div class="tsm od muted">Глобальный рынок активных косм. ингредиентов + дерматология + vet dermatology. CAGR 6–8%.</div></div>
+      <div style="padding:18px;border:1px solid rgba(90,138,104,.3);background:rgba(90,138,104,.04)"><div class="tlabel mb8" style="color:rgba(90,138,104,.7)">SAM</div><div class="tnum od" style="font-size:52px;color:#7AAF8A">$120–180M</div><div class="tsm od muted">РФ + СНГ. B2B ingredient в косметику, дерматологию и ветеринарию.</div></div>
+      <div style="padding:18px;border:1px solid rgba(255,255,255,.1)"><div class="tlabel mb8" style="color:rgba(255,255,255,.35)">SOM — реалистично за 3 года</div><div class="tnum od" style="font-size:44px">$0.5–2M</div><div class="tsm od muted">Bottom-up: 5–10 B2B клиентов × средний контракт × повторные заказы.</div></div>
+    </div>
+    <div class="col flex1 gap8" style="max-width:280px">
+      <div class="tlabel mb16" style="color:rgba(184,146,42,.55)">Драйверы рынка</div>
+      <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="tsm od muted">↑ Спрос на bio/clean ingredients</div></div>
+      <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="tsm od muted">↑ Рост хронических дерматозов глобально</div></div>
+      <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="tsm od muted">↑ Pet humanization — рост расходов на vet</div></div>
+      <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="tsm od muted">↑ Импортозамещение ингредиентов в РФ</div></div>
+      <div style="padding:10px 0"><div class="tsm od muted">↑ Рост рынка функционального питания</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S17 STAGE 1 COSMETICS -->
+<div class="slide bg-cream ol" id="s17">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><span class="tag tg mb8" style="display:inline-block">Стадия 1</span><div class="th" style="font-size:38px">Косметика B2C</div></div><span class="snb">17 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="fi fig"><div class="tlabel mb8" style="color:#5A8A68">Статус</div><div class="tbody">ЙонираЙ (ИП Орлова, без Орловой в новом проекте) — proof of execution. ТР ТС, GMP ISO 22716, Bio, Organic, Cruelty-free. Продажи на Ozon.</div></div>
+      <div class="fi"><div class="tlabel mb8 gold">Роль в стратегии Regenesis</div><div class="tbody">(1) Social proof для B2B переговоров; (2) генерация клинических кейсов; (3) ранний cash flow.</div></div>
+      <div class="card"><div class="tlabel mb16 muted">Unit economics косм. продукта</div><div class="row gap24"><div><div class="tnum" style="font-size:30px;color:var(--gold)">65–75%</div><div class="tlabel muted">Gross Margin</div></div><div><div class="tnum" style="font-size:30px">3–4 мес</div><div class="tlabel muted">Payback</div></div></div></div>
+    </div>
+    <div class="col gap16">
+      <div class="card flex1"><div class="tlabel mb16 muted">Сертификационный статус (через ЙонираЙ)</div><div style="margin-top:4px"><span class="certb">ТР ТС 009/2011</span><span class="certb">GMP ISO 22716</span><span class="certb">100% БИО</span><span class="certb">ОРГАНИК</span><span class="certb">Cruelty-Free</span><span class="certb">ЭКО</span></div></div>
+      <div class="card"><div class="tlabel mb8 muted">Линейка OxD-продуктов</div><div class="tsm" style="line-height:2">Гель-эмолент для деликатных зон<br>Крем при псориазе / экземе<br>Увлажняющая сыворотка<br>Шампунь / гель для кожи головы</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S18 B2B INGREDIENT -->
+<div class="slide bg-ink od" id="s18">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><span class="tag tg mb8" style="display:inline-block">Стадия 2 — основная бизнес-модель</span><div class="th od" style="font-size:38px">B2B Ingredient Sales</div></div><span class="snb">18 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="cardd" style="border-color:rgba(184,146,42,.35)"><div class="tlabel mb8 goldl">Почему B2B — главная ставка</div><div class="tsm od muted" style="line-height:2">— GM 60–75%<br>— Низкий CAC: 5–10 клиентов = стабильный revenue<br>— LTV/CAC &gt;5× при повторных заказах<br>— Множитель оценки 8–15× (vs 2–3× для бренда)</div></div>
+      <div class="cardd"><div class="tlabel mb8" style="color:rgba(255,255,255,.38)">Целевые покупатели сырья</div><div class="tsm od muted" style="line-height:2">Contract manufacturing лаборатории<br>Indie cosm. бренды без R&D<br>Дерматологические клиники<br>Ветеринарные производители<br>R&D косметических холдингов</div></div>
+    </div>
+    <div class="col gap16">
+      <div style="padding:18px;border:1px solid rgba(184,146,42,.3);background:rgba(184,146,42,.04)">
+        <div class="tlabel mb16" style="color:rgba(184,146,42,.55)">Unit Economics — 1 кг OxD</div>
+        <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="row jbetween"><div class="tsm od muted">Целевая цена продажи</div><div class="tsm goldl">TBD [X руб/кг]</div></div></div>
+        <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="row jbetween"><div class="tsm od muted">COGS (реагенты + труд)</div><div class="tsm goldl">TBD [Y руб/кг]</div></div></div>
+        <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="row jbetween"><div class="tsm od muted">Gross Margin</div><div class="tsm goldl">Цель: 65–75%</div></div></div>
+        <div style="padding:7px 0"><div class="row jbetween"><div class="tsm od muted">Цикл сделки</div><div class="tsm goldl">2–4 мес</div></div></div>
+      </div>
+      <div style="padding:10px;background:rgba(197,85,51,.07);border:1px solid rgba(197,85,51,.2)"><div class="tlabel mb8" style="color:#D4785A">До питча инвестору</div><div class="tsm od muted">Заполнить реальные цифры COGS и цену. TDS + NDA шаблон.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S19 VET -->
+<div class="slide bg-paper ol" id="s19">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><span class="tag ts mb8" style="display:inline-block">Стадии 3–4</span><div class="th" style="font-size:38px">Pet Market & Ветеринария</div></div><span class="snb">19 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="fi fig"><div class="tlabel mb8" style="color:#5A8A68">Рынок</div><div class="tbody">Российский рынок vet-дерматологии — ~8 млрд руб/год. Глобальный pet dermatology — $3,5B, CAGR 7,2%.</div></div>
+      <div class="fi"><div class="tlabel mb8 gold">Почему OxD подходит</div><div class="tbody">Тот же механизм (барьерная функция + воспаление) работает в ветеринарии. Регуляторный барьер ниже медицины. Первый вход — pet cosmetics.</div></div>
+      <div class="fi"><div class="tlabel mb8 gold">Трек команды</div><div class="tbody">Белковец работал с иммуночипом для КРС (Imbian Lab). Есть прямые контакты в vet-сегменте.</div></div>
+    </div>
+    <div class="col gap16">
+      <div class="card flex1">
+        <div class="tlabel mb16 muted">GTM план vet-сегмент</div>
+        <div style="padding:10px 0;border-bottom:1px solid var(--border)"><div class="tlabel mb8 gold" style="font-size:9px">Фаза 1 (24 мес) — Pet cosmetics</div><div class="tsm muted">Шампуни, гели при атопическом дерматите. Зоомагазины, ветклиники. Без регуляторных барьеров.</div></div>
+        <div style="padding:10px 0;border-bottom:1px solid var(--border)"><div class="tlabel mb8" style="color:#5A8A68;font-size:9px">Фаза 2 (30 мес) — Vet препарат</div><div class="tsm muted">Регистрация как ветеринарного средства. Партнёрство с vet-дистрибьютором.</div></div>
+        <div style="padding:10px 0"><div class="tlabel mb8 muted">Потенциальные партнёры</div><div class="tsm muted">Vetoquinol RU · Zoetis RU · Apicenna · Независимые ветклиники</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S20 MEDICAL FOOD -->
+<div class="slide bg-slate od" id="s20">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><span class="tag tp mb8" style="display:inline-block">Стадии 5–6 · долгосрочно</span><div class="th od" style="font-size:38px">Медицина & Функциональное<br><em style="color:var(--gold-l)">питание</em></div></div><span class="snb">20 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="tlabel mb8 gold">Стадия 5 — Медицина / Фарма (36+ мес)</div>
+      <div class="cardd"><div class="tlabel mb8" style="color:rgba(245,242,235,.4)">Потенциал</div><div class="tsm od muted">Медизделие для хронических дерматозов. Вспомогательная терапия псориаза/экземы. Возможна регистрация как cosmeceutical.</div></div>
+      <div class="cardd" style="border-color:rgba(197,85,51,.3)"><div class="tlabel mb8" style="color:#C55533">Регуляторный путь</div><div class="tsm od muted">КИ + регудостоверение Росздравнадзора. Срок 3–5 лет. Стоимость 10–50 млн руб. Только при Seed+ финансировании.</div></div>
+    </div>
+    <div class="col gap16" style="border-left:1px solid rgba(255,255,255,.08);padding-left:24px">
+      <div class="tlabel mb8 gold">Стадия 6 — Функциональное питание (48+ мес)</div>
+      <div class="cardd"><div class="tlabel mb8" style="color:rgba(245,242,235,.4)">Потенциал</div><div class="tsm od muted">Нутрицевтики с OxD как пребиотическим компонентом. Рынок functional food — $275B к 2025.</div></div>
+      <div class="cardd"><div class="tlabel mb8" style="color:rgba(245,242,235,.4)">Требования</div><div class="tsm od muted">Safety data (токсикология, ADME). Не планируется до накопления evidence базы. Долгосрочный upside для инвестора.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S21 CH4 DIVIDER -->
+<div class="slide bg-gf od center" id="s21">
+<div class="col center" style="text-align:center;gap:18px">
+  <div class="tlabel" style="color:rgba(184,146,42,.55);letter-spacing:.2em">Глава IV</div>
+  <div class="td od" style="font-size:62px">Команда</div>
+  <div class="ruleg" style="width:70px;margin:0 auto"></div>
+  <div class="tbody od muted" style="max-width:420px;text-align:center">Люди, которые уже умеют доводить до рынка</div>
+  <span class="snb" style="margin-top:18px">21 / 50</span>
+</div>
+</div>
+
+<!-- S22 TEAM OVERVIEW -->
+<div class="slide bg-paper ol" id="s22">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Команда</div><div class="th" style="font-size:38px">Кто строит Regenesis</div></div><span class="snb">22 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g3 flex1">
+    <div class="pcard col gap8"><div class="tlabel gold mb8">CEO · Founder</div><div class="th" style="font-size:22px">Илья [Фамилия]</div><div class="dl"></div><div class="tsm" style="line-height:1.9">Малоэтажное строительство<br>Ремонты и отделка<br>Первый инвестор проекта<br>Операционное управление</div><div class="mta" style="padding-top:10px;border-top:1px solid var(--border)"><div class="tlabel mb8 muted">Что даёт</div><div class="tsm muted">Капитал. Операционная дисциплина. Опыт управления производственным бизнесом.</div></div></div>
+    <div class="pcard col gap8"><div class="tlabel gold mb8">Director of BD</div><div class="th" style="font-size:22px">Белковец В.С.</div><div class="tsm muted">г. Санкт-Петербург</div><div class="dl"></div><div class="tsm" style="line-height:1.9">B2B продажи с 2014 года<br>Imbian Lab — первая тест-система Covid19<br>Регистрация медизделий: РФ, Казахстан, Узбекистан<br>Иммуночип для ветеринарии (КРС)</div><div class="mta" style="padding-top:10px;border-top:1px solid var(--border)"><div class="tlabel mb8 muted">Что даёт</div><div class="tsm muted">Biotech B2B экспертиза. Регуляторный опыт. Контакты в лабораторном и vet-сегменте.</div></div></div>
+    <div class="pcard col gap8"><div class="tlabel gold mb8">CMO</div><div class="th" style="font-size:22px">Андреева А.</div><div class="tsm muted">г. Санкт-Петербург</div><div class="dl"></div><div class="tsm" style="line-height:1.9">Маркетинг с 1999 года<br>Улыбка Радуги, BNOVO, 585 GOLD, BMW<br>Запуск новых продуктов от гипотез до продаж<br>Команда AURA-BIZ (8+ специалистов)</div><div class="mta" style="padding-top:10px;border-top:1px solid var(--border)"><div class="tlabel mb8 muted">Что даёт</div><div class="tsm muted">GTM стратегия. Бренд. Маркетинговые исследования. Готовая команда.</div></div></div>
+  </div>
+</div>
+</div>
+
+<!-- S23 BELKOVETS DEEP -->
+<div class="slide bg-ink od" id="s23">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Профиль · BD Director</div><div class="th od" style="font-size:38px">Белковец Владимир Сергеевич</div></div><span class="snb">23 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g2 flex1">
+    <div class="col">
+      <div style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="tlabel mb8 gold">Imbian Lab — ключевой кейс</div><div class="tsm od muted" style="line-height:1.8">Участвовал в создании первой в России диагностической тест-системы Covid19 для частных лабораторий.<br><br>Роли: лоббирование РУ на медизделие, апробации в лабораториях РФ, дистрибьюторская сеть, регистрация в Казахстане и Узбекистане, логистика температурных изделий.</div></div>
+      <div style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="tlabel mb8 gold">Ветеринарный трек</div><div class="tsm od muted">Иммуночип для КРС — разработка концепции, поиск техрешений, создание прототипа. Проект закрыт из-за пандемии, но know-how и контакты сохранены.</div></div>
+      <div style="padding:14px 0"><div class="tlabel mb8 gold">Контакт</div><div class="tsm od muted">+7 921 300-99-69 · v.belkovets@yandex.ru<br>Telegram: @BVSSiberia</div></div>
+    </div>
+    <div class="col gap8" style="border-left:1px solid rgba(255,255,255,.08);padding-left:24px">
+      <div class="tlabel mb16" style="color:rgba(184,146,42,.55)">Ключевые компетенции</div>
+      <div class="tsm od muted" style="line-height:2.2">✓ Регистрация медизделий (РФ, СНГ)<br>✓ Формирование дистрибьюторских сетей B2B<br>✓ Переговоры с первыми лицами компаний<br>✓ Выход на рынки СНГ<br>✓ Работа в условиях regulatory uncertainty<br>✓ Ветеринарный сегмент (прямой опыт)<br>✓ Лабораторная диагностика / HoReCa / ВЭД</div>
+      <div style="padding:10px;background:rgba(184,146,42,.07);border:1px solid rgba(184,146,42,.2);margin-top:auto"><div class="tsm od goldl">Для Regenesis критично: умеет проводить biotech-продукт через регуляторные барьеры от идеи до рынка.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S24 ANDREEVA DEEP -->
+<div class="slide bg-paper ol" id="s24">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Профиль · CMO</div><div class="th" style="font-size:38px">Андреева Анастасия</div></div><span class="snb">24 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="fi fig"><div class="tlabel mb8" style="color:#5A8A68">Маркетинг = продажи и цифры</div><div class="tbody">25 лет в маркетинге. Принцип: без шаманства. Специализация — запуск новых продуктов от проверки гипотез до первых продаж.</div></div>
+      <div class="fi"><div class="tlabel mb8 gold">Релевантность для Regenesis</div><div class="tbody">Опыт в beauty (МедЛайн, косметология), медицине, FMCG, B2B. Строит GTM для нового продукта на консервативных рынках.</div></div>
+      <div class="card"><div class="tlabel mb8 muted">Контакт</div><div class="tsm">+7 911 212-37-42 · andreeva@aura-biz.ru</div></div>
+    </div>
+    <div class="col gap16">
+      <div class="card flex1">
+        <div class="tlabel mb16 muted">Команда AURA-BIZ</div>
+        <div class="tsm" style="line-height:2.2">✓ Команда онлайн-продвижения<br>✓ Управление репутацией<br>✓ Тренер по продажам<br>✓ PR специалист<br>✓ Дизайнеры<br>✓ Аналитик / архитектор процессов<br>✓ Рекл. агентство полного цикла (офлайн)</div>
+      </div>
+      <div class="card"><div class="tlabel muted mb8">Крупные клиенты</div><div class="tsm muted">585 GOLD · BNOVO · Улыбка Радуги · Workki · БалтАвтоТрейд (BMW/VW) · UniDent · Пироговый Дворик</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S25 TEAM GAPS -->
+<div class="slide bg-slate od" id="s25">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Команда — пробелы</div><div class="th od" style="font-size:38px">Что нужно добрать<br>и <em style="color:var(--gold-l)">когда</em></div></div><span class="snb">25 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="cardd" style="border-color:rgba(197,85,51,.35)"><div class="tlabel mb8" style="color:#C55533">Критичный #1</div><div class="th od" style="font-size:20px">Chief Science Officer / R&D Lead</div><div class="tsm od muted" style="margin-top:6px">Химик с опытом синтеза полисахаридов. Нужен для масштабирования синтеза, TDS и патентной заявки.</div></div>
+      <div class="cardd" style="border-color:rgba(197,85,51,.35)"><div class="tlabel mb8" style="color:#C55533">Критичный #2</div><div class="th od" style="font-size:20px">CFO (Fractional)</div><div class="tsm od muted" style="margin-top:6px">Финансовая модель, unit economics, управленческий учёт, Data Room. Может быть part-time.</div></div>
+    </div>
+    <div class="col gap16" style="border-left:1px solid rgba(255,255,255,.08);padding-left:24px">
+      <div class="cardd"><div class="tlabel mb8" style="color:rgba(245,242,235,.4)">Желательно (Seed)</div><div class="th od" style="font-size:20px">Scientific Advisor</div><div class="tsm od muted" style="margin-top:6px">Дерматолог или фармаколог с публикациями. Для научной легитимности в переговорах.</div></div>
+      <div class="cardd"><div class="tlabel mb8" style="color:rgba(245,242,235,.4)">Желательно (Seed)</div><div class="th od" style="font-size:20px">Regulatory Affairs Manager</div><div class="tsm od muted" style="margin-top:6px">Для ускорения регпути в ветеринарии и медицине.</div></div>
+      <div style="padding:10px;background:rgba(184,146,42,.07);border:1px solid rgba(184,146,42,.2);margin-top:auto"><div class="tsm od goldl">Честность о пробелах = доверие инвестора. Показываем gaps + конкретный план закрытия.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S26 CH5 DIVIDER -->
+<div class="slide bg-gf od center" id="s26">
+<div class="col center" style="text-align:center;gap:18px">
+  <div class="tlabel" style="color:rgba(184,146,42,.55);letter-spacing:.2em">Глава V</div>
+  <div class="td od" style="font-size:62px">Трекшн</div>
+  <div class="ruleg" style="width:70px;margin:0 auto"></div>
+  <div class="tbody od muted" style="max-width:420px;text-align:center">Что уже сделано — и почему это важнее, чем кажется</div>
+  <span class="snb" style="margin-top:18px">26 / 50</span>
+</div>
+</div>
+
+<!-- S27 TRACTION -->
+<div class="slide bg-paper ol" id="s27">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Что уже есть</div><div class="th" style="font-size:38px">Трекшн до инвестиций</div></div><span class="snb">27 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col">
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)"><div class="dot dotg mta" style="margin-top:4px"></div><div><div class="tlabel mb8" style="color:#5A8A68">Синтез и производство</div><div class="tsm muted">Малосерийное производство OxD запущено. Стабильный лабораторный batch.</div></div></div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="margin-top:4px;flex-shrink:0"></div><div><div class="tlabel mb8" style="color:#5A8A68">3 клинических кейса</div><div class="tsm muted">Псориаз скальпа, экзема рук, возрастная кожа. С фото-документацией и временными метками.</div></div></div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="margin-top:4px;flex-shrink:0"></div><div><div class="tlabel mb8" style="color:#5A8A68">Лабораторные данные</div><div class="tsm muted">Подтверждение состава и базовых характеристик. Безопасность.</div></div></div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)"><div class="dot dotgold" style="margin-top:4px;flex-shrink:0"></div><div><div class="tlabel mb8 gold">Proof of execution (ЙонираЙ)</div><div class="tsm muted">Та же команда прошла путь от рецептуры до сертифицированного продукта на Ozon. 5 сертификатов.</div></div></div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px 0"><div class="dot dotgold" style="margin-top:4px;flex-shrink:0"></div><div><div class="tlabel mb8 gold">Первый инвестор</div><div class="tsm muted">CEO Илья вложил собственные средства. Skin in the game — важный сигнал.</div></div></div>
+    </div>
+    <div class="col gap16">
+      <div class="card">
+        <div class="tlabel mb16 muted">Investment Readiness Score</div>
+        <div class="sbar ol"><div class="sbl muted">Технология</div><div class="sbw"><div class="sbf" style="width:60%"></div></div><div class="sbv">6/10</div></div>
+        <div class="sbar ol"><div class="sbl muted">Рынок</div><div class="sbw"><div class="sbf" style="width:70%"></div></div><div class="sbv">7/10</div></div>
+        <div class="sbar ol"><div class="sbl muted">Масштабируем.</div><div class="sbw"><div class="sbf" style="width:70%"></div></div><div class="sbv">7/10</div></div>
+        <div class="sbar ol"><div class="sbl muted">IP / Moat</div><div class="sbw"><div class="sbf" style="width:20%;background:#C55533"></div></div><div class="sbv" style="color:#C55533">2/10</div></div>
+        <div class="sbar ol"><div class="sbl muted">Команда</div><div class="sbw"><div class="sbf" style="width:40%;background:#BA7517"></div></div><div class="sbv" style="color:#BA7517">4/10</div></div>
+        <div class="sbar ol"><div class="sbl muted">Общий</div><div class="sbw"><div class="sbf" style="width:48%"></div></div><div class="sbv">4.8/10</div></div>
+        <div class="tsm muted" style="margin-top:8px">Pre-Seed: условно готов. Gap: IP и финмодель.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S28 YONIRAY PROOF -->
+<div class="slide bg-ink od" id="s28">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Proof of Execution</div><div class="th od" style="font-size:38px">ЙонираЙ — мы умеем<br><em style="color:var(--gold-l)">доводить до рынка</em></div></div><span class="snb">28 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="cardd" style="border-color:rgba(184,146,42,.35)"><div class="tlabel mb8 goldl">Важный контекст</div><div class="tsm od muted">ЙонираЙ — бренд ИП Орловой Нины Геннадьевны. Орловой нет в команде Regenesis. Но команда, запускавшая продукт, — и есть команда Regenesis.</div></div>
+      <div class="tsm od muted" style="line-height:2;padding:14px 0">✓ Разработка рецептуры и ТУ<br>✓ Прохождение испытательных лабораторий<br>✓ ТР ТС (обязательная декларация ЕАЭС)<br>✓ GMP ISO 22716<br>✓ 5 добровольных сертификатов<br>✓ Серийное производство<br>✓ Продажи на Ozon</div>
+    </div>
+    <div class="col gap8" style="border-left:1px solid rgba(255,255,255,.08);padding-left:24px">
+      <div class="tlabel mb16" style="color:rgba(184,146,42,.55)">Сертификационный пакет ЙонираЙ</div>
+      <div class="tsm od muted" style="line-height:2.3">📋 ТР ТС 009/2011 — ЕАЭС N RU Д-RU.РА06.В.86870/25<br>🏭 GMP ISO 22716 — №04ЕАС1.СМ.06087<br>🌿 100% БИО Продукт — РОСС RU.32540.04БИП0.ОС08.65317<br>🌱 Органик — РОСС RU.32054.04ОПР0.ОС13.65318<br>🐰 Cruelty-Free — РОСС RU.32953.04ТХН0.ОС01.65319<br>♻️ Экопромбезопасность — РОСС RU.32432.04БПЭ0.ОС12.65320</div>
+      <div style="padding:10px;background:rgba(184,146,42,.07);border:1px solid rgba(184,146,42,.2);margin-top:auto"><div class="tsm od goldl">Для Regenesis: мы знаем регуляторный путь в косметике. Можем повторить для OxD-продуктов за 3–4 месяца.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S29 MILESTONES -->
+<div class="slide bg-paper ol" id="s29">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Milestone tracker</div><div class="th" style="font-size:38px">Сделано vs Запланировано</div></div><span class="snb">29 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col">
+      <div class="tlabel mb16" style="color:#5A8A68">✓ Достигнуто</div>
+      <div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">Синтез и малосерийное производство OxD</div></div>
+      <div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">Лабораторные данные по составу и безопасности</div></div>
+      <div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">3 клинических кейса с фото-документацией</div></div>
+      <div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">Команда сформирована (CEO, BD, CMO)</div></div>
+      <div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">Proof of execution через ЙонираЙ (5 сертификатов)</div></div>
+      <div style="display:flex;gap:12px;padding:9px 0"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">Первый инвестор (CEO Илья)</div></div>
+    </div>
+    <div class="col">
+      <div class="tlabel mb16 gold">→ Следующие 90 дней</div>
+      <div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot" style="flex-shrink:0;margin-top:3px;border:1px solid var(--gold)"></div><div class="tsm muted">ООО Regenesis, фиксация долей в кэп-таблице</div></div>
+      <div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot" style="flex-shrink:0;margin-top:3px;border:1px solid var(--gold)"></div><div class="tsm muted">Патентная заявка РФ на способ получения OxD</div></div>
+      <div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot" style="flex-shrink:0;margin-top:3px;border:1px solid var(--gold)"></div><div class="tsm muted">TDS / SDS документация для B2B переговоров</div></div>
+      <div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot" style="flex-shrink:0;margin-top:3px;border:1px solid var(--gold)"></div><div class="tsm muted">Мини-исследование n=15–20, Study Report</div></div>
+      <div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot" style="flex-shrink:0;margin-top:3px;border:1px solid var(--gold)"></div><div class="tsm muted">Финансовая модель (COGS, unit economics, прогноз 3 года)</div></div>
+      <div style="display:flex;gap:12px;padding:9px 0"><div class="dot" style="flex-shrink:0;margin-top:3px;border:1px solid var(--gold)"></div><div class="tsm muted">3 B2B LOI от потенциальных покупателей сырья</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S30 CH6 DIVIDER -->
+<div class="slide bg-gf od center" id="s30">
+<div class="col center" style="text-align:center;gap:18px">
+  <div class="tlabel" style="color:rgba(184,146,42,.55);letter-spacing:.2em">Глава VI</div>
+  <div class="td od" style="font-size:62px">Финансы</div>
+  <div class="ruleg" style="width:70px;margin:0 auto"></div>
+  <div class="tbody od muted" style="max-width:420px;text-align:center">Оценка, модель, привлечение и use of funds</div>
+  <span class="snb" style="margin-top:18px">30 / 50</span>
+</div>
+</div>
+
+<!-- S31 VALUATION AUDIT -->
+<div class="slide bg-ink od" id="s31">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Valuation Audit</div><div class="th od" style="font-size:38px">Честный анализ<br><em style="color:var(--gold-l)">оценки проекта</em></div></div><span class="snb">31 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div style="padding:14px;border:1px solid rgba(197,85,51,.3);background:rgba(197,85,51,.05)"><div class="tlabel mb8" style="color:#C55533">Оценка 50 млн руб сейчас — не защищаема</div><div class="tsm od muted">Требует: IP, B2B LOI, clinical data, финансовую модель. Без них — слабо аргументировано.</div></div>
+      <div class="tlabel mb8" style="color:rgba(184,146,42,.55);margin-top:8px">Методы оценки</div>
+      <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="row jbetween vcenter"><div class="tsm od muted">Berkus Method</div><div class="tsm goldl">12–18 млн руб</div></div></div>
+      <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="row jbetween vcenter"><div class="tsm od muted">Scorecard Method</div><div class="tsm goldl">15–22 млн руб</div></div></div>
+      <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="row jbetween vcenter"><div class="tsm od muted">VC Method (5yr exit)</div><div class="tsm goldl">20–40 млн руб</div></div></div>
+      <div style="padding:10px 0"><div class="row jbetween vcenter"><div class="tsm od muted">Comparable Pre-Seed biotech РФ</div><div class="tsm goldl">10–30 млн руб</div></div></div>
+    </div>
+    <div class="col gap16" style="border-left:1px solid rgba(255,255,255,.08);padding-left:24px">
+      <div style="padding:18px;border:1px solid rgba(184,146,42,.3);background:rgba(184,146,42,.06)">
+        <div class="tlabel mb16 gold">Рекомендованная структура</div>
+        <div class="tsm od muted" style="line-height:2">Не «50 млн pre-money, 5–10%»<br><br>Вместо: SAFE с cap 25–30 млн + milestone-трансши:<br><br>Транш 1: 1,5 млн руб → после TDS + патент + 3 LOI<br>Транш 2: 2,5–3 млн руб → после первых B2B продаж<br><br><em style="color:rgba(245,242,235,.45)">Снимает конфликт оценки и создаёт доверие</em></div>
+      </div>
+      <div style="padding:12px;border:1px solid rgba(255,255,255,.1)">
+        <div class="tlabel mb8" style="color:rgba(255,255,255,.35)">Когда 50 млн защищаема</div>
+        <div class="tsm od muted" style="line-height:2">✓ Патент подан · ✓ Study Report n=15+<br>✓ 2–3 B2B LOI · ✓ Финмодель с реальным COGS<br>✓ ООО + кэп-таблица</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S32 FINANCIAL MODEL -->
+<div class="slide bg-paper ol" id="s32">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Финансовый прогноз</div><div class="th" style="font-size:38px">3-летняя модель</div></div><span class="snb">32 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g3 flex1">
+    <div class="card col"><div class="tlabel mb8 muted">Год 1</div><div class="tnum" style="font-size:44px">2–5</div><div class="tlabel muted mb16">млн руб / выручка</div><div class="rule"></div><div class="tsm muted" style="margin-top:12px;line-height:1.9">EBITDA: отрицательная<br>Burn rate: инвестиции<br>Фокус: IP + TDS + first B2B<br>Кейс: 2–3 пробные партии</div></div>
+    <div class="card col" style="border-color:var(--gold);background:rgba(184,146,42,.03)"><div class="tlabel mb8 gold">Год 2</div><div class="tnum" style="font-size:44px;color:var(--gold)">10–25</div><div class="tlabel gold mb16">млн руб / выручка</div><div class="ruleg"></div><div class="tsm muted" style="margin-top:12px;line-height:1.9">3–5 активных B2B клиентов<br>Break-even операционный<br>Начало vet-переговоров<br>Seed раунд переговоры</div></div>
+    <div class="card col"><div class="tlabel mb8 muted">Год 3</div><div class="tnum" style="font-size:44px">40–80</div><div class="tlabel muted mb16">млн руб / выручка</div><div class="rule"></div><div class="tsm muted" style="margin-top:12px;line-height:1.9">Масштабирование производства<br>Vet-продажи активны<br>Seed раунд закрыт<br>Выход на стратегического партнёра</div></div>
+  </div>
+  <div style="padding:10px 14px;background:rgba(184,146,42,.04);border:1px solid rgba(184,146,42,.14);margin-top:12px"><div class="tsm muted">Допущение: 2 B2B контракта к месяцу 9. Sensitivity: сдвиг контракта на 6 мес → год 1 ≤1 млн. Показываем диапазон, а не точечный прогноз.</div></div>
+</div>
+</div>
+
+<!-- S33 UNIT ECONOMICS -->
+<div class="slide bg-ink od" id="s33">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Unit Economics</div><div class="th od" style="font-size:38px">Экономика единицы сырья</div></div><span class="snb">33 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div style="padding:18px;border:1px solid rgba(184,146,42,.3);background:rgba(184,146,42,.04)">
+        <div class="tlabel mb16" style="color:rgba(184,146,42,.55)">B2B Ingredient — 1 кг OxD</div>
+        <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="row jbetween"><div class="tsm od muted">Декстран (сырьё)</div><div class="tsm od" style="color:rgba(255,255,255,.4)">TBD [a руб]</div></div></div>
+        <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="row jbetween"><div class="tsm od muted">Реагенты (NaIO₄)</div><div class="tsm od" style="color:rgba(255,255,255,.4)">TBD [b руб]</div></div></div>
+        <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="row jbetween"><div class="tsm od muted">Труд + оборудование</div><div class="tsm od" style="color:rgba(255,255,255,.4)">TBD [c руб]</div></div></div>
+        <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="row jbetween"><div class="tsm od muted">Контроль качества</div><div class="tsm od" style="color:rgba(255,255,255,.4)">TBD [d руб]</div></div></div>
+        <div style="padding:10px 0 0"><div class="row jbetween"><div class="tsm od" style="font-weight:500">COGS итого</div><div class="tsm od gold">= a+b+c+d</div></div></div>
+      </div>
+      <div style="padding:10px;background:rgba(197,85,51,.06);border:1px solid rgba(197,85,51,.2)"><div class="tlabel mb8" style="color:#D4785A">Приоритет до питча</div><div class="tsm od muted">Заполнить реальные цифры. Первый вопрос любого VC.</div></div>
+    </div>
+    <div class="col gap16" style="border-left:1px solid rgba(255,255,255,.08);padding-left:24px">
+      <div class="tlabel mb16" style="color:rgba(184,146,42,.55)">Целевые показатели</div>
+      <div style="padding:14px;border:1px solid rgba(255,255,255,.1);margin-bottom:12px"><div class="tlabel mb8" style="color:rgba(255,255,255,.35)">Gross Margin (B2B)</div><div class="tnum od" style="font-size:44px;color:var(--gold)">65–75%</div></div>
+      <div style="padding:14px;border:1px solid rgba(255,255,255,.1);margin-bottom:12px"><div class="tlabel mb8" style="color:rgba(255,255,255,.35)">Payback Period</div><div class="tnum od" style="font-size:34px">3–6 мес</div></div>
+      <div style="padding:14px;border:1px solid rgba(255,255,255,.1)"><div class="tlabel mb8" style="color:rgba(255,255,255,.35)">LTV / CAC</div><div class="tnum od" style="font-size:34px;color:var(--gold-l)">&gt; 5×</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S34 USE OF FUNDS -->
+<div class="slide bg-paper ol" id="s34">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Использование инвестиций</div><div class="th" style="font-size:38px">Use of Funds</div></div><span class="snb">34 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="card"><div class="tlabel mb16 muted">Запрашиваемый Pre-Seed</div><div class="tnum" style="font-size:52px;color:var(--gold)">1,5–3<span style="font-size:26px"> млн руб</span></div><div class="tsm muted" style="margin-top:6px">SAFE с cap 25–30 млн руб. Milestone-трансши или единовременно.</div></div>
+      <div class="urd"><div class="upct">35%</div><div class="col"><div class="tlabel mb8 gold">R&D и лаборатория</div><div class="tsm muted">Масштабирование синтеза. Аналитика. Мини-исследование n=15–20. TDS/SDS документация.</div></div></div>
+      <div class="urd"><div class="upct">25%</div><div class="col"><div class="tlabel mb8 gold">IP и юридика</div><div class="tsm muted">Патентная заявка РФ. Регистрация ООО, кэп-таблица. NDA шаблоны. Юридика первых B2B сделок.</div></div></div>
+      <div class="urd" style="border:none"><div class="upct">40%</div><div class="col"><div class="tlabel mb8 gold">Sales & BD</div><div class="tsm muted">Образцы для B2B клиентов. Выставки (Экспокосметика). Outreach 20 потенциальных покупателей.</div></div></div>
+    </div>
+    <div class="col gap16">
+      <div class="card"><div class="tlabel mb16 muted">Что получает инвестор</div><div class="tsm" style="line-height:1.9">SAFE → конвертация в equity на Seed<br>Cap 25–30 млн: при Seed-оценке 80 млн → конвертация по cap = 3–4× от вложений<br><br>Follow-on право участия в Seed раунде</div></div>
+      <div class="card"><div class="tlabel mb16 muted">Параллельный путь (без dilution)</div><div class="tsm" style="line-height:1.9">Грант Сколково: до 3 млн руб, нет dilution. Квартальные дедлайны.<br><br>Другие программы: ФРИИ, Иннопром, региональные фонды НСО</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S35 ROUNDS -->
+<div class="slide bg-slate od" id="s35">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Структура раундов</div><div class="th od" style="font-size:38px">Fundraising Roadmap</div></div><span class="snb">35 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g4 flex1">
+    <div style="border:1px solid rgba(184,146,42,.4);padding:18px;background:rgba(184,146,42,.04)"><div class="tlabel mb8 gold">Pre-Seed · сейчас</div><div class="tnum od" style="font-size:34px;margin-bottom:10px">1,5–3M</div><div class="ruled" style="margin-bottom:10px"></div><div class="tsm od muted" style="line-height:1.9">Структура: SAFE<br>Dilution: 5–8% / 0% грант<br>Cap: 25–30 млн<br>Цель: IP + TDS + 3 LOI</div></div>
+    <div style="border:1px solid rgba(90,138,104,.3);padding:18px;background:rgba(90,138,104,.04)"><div class="tlabel mb8" style="color:#7AAF8A">Seed · 12–18 мес</div><div class="tnum od" style="font-size:34px;margin-bottom:10px">10–20M</div><div class="ruled" style="margin-bottom:10px"></div><div class="tsm od muted" style="line-height:1.9">Структура: Equity<br>Dilution: 15–20%<br>Valuation: 50–80 млн<br>Триггер: B2B + патент</div></div>
+    <div style="border:1px solid rgba(255,255,255,.1);padding:18px"><div class="tlabel mb8" style="color:rgba(255,255,255,.35)">Series A · 36 мес</div><div class="tnum od" style="font-size:34px;margin-bottom:10px">50–100M</div><div class="ruled" style="margin-bottom:10px"></div><div class="tsm od muted" style="line-height:1.9">Структура: Equity<br>Dilution: 20–25%<br>Valuation: 250–400 млн<br>Триггер: revenue + vet</div></div>
+    <div style="border:1px solid rgba(255,255,255,.1);padding:18px"><div class="tlabel mb8" style="color:rgba(255,255,255,.35)">Exit / Series B</div><div class="tnum od" style="font-size:34px;margin-bottom:10px">200–500M</div><div class="ruled" style="margin-bottom:10px"></div><div class="tsm od muted" style="line-height:1.9">Equity / M&A<br>Valuation: 1–3 млрд<br>Сценарий: стратег<br>(pharma / cosm.)</div></div>
+  </div>
+</div>
+</div>
+
+<!-- S36 RISKS -->
+<div class="slide bg-paper ol" id="s36">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Анализ рисков</div><div class="th" style="font-size:38px">Риски и<br><em style="color:var(--gold)">митигация</em></div></div><span class="snb">36 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col">
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)"><div class="dot dotr" style="flex-shrink:0;margin-top:3px"></div><div><div class="tlabel mb8" style="color:#C55533">IP риск — ВЫСОКИЙ</div><div class="tsm muted">OxD известен. Без патента конкурент копирует после раскрытия TDS.</div><div class="tsm" style="color:#5A8A68;margin-top:4px">↳ Патент — приоритет #1. TDS только под NDA.</div></div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)"><div class="dot dotr" style="flex-shrink:0;margin-top:3px"></div><div><div class="tlabel mb8" style="color:#C55533">Regulatory риск — СРЕДНИЙ</div><div class="tsm muted">Медицина требует КИ и регистрации. Долго и дорого.</div><div class="tsm" style="color:#5A8A68;margin-top:4px">↳ Начинаем с косметики. Медицина — только Seed+.</div></div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)"><div class="dot" style="flex-shrink:0;margin-top:3px;background:#BA7517"></div><div><div class="tlabel mb8" style="color:#BA7517">Производственный — СРЕДНИЙ</div><div class="tsm muted">Масштабирование может потребовать другого оборудования.</div><div class="tsm" style="color:#5A8A68;margin-top:4px">↳ Синтез линейно масштабируем. Контрактный производитель.</div></div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0"><div class="dot" style="flex-shrink:0;margin-top:3px;background:#BA7517"></div><div><div class="tlabel mb8" style="color:#BA7517">Командный — СРЕДНИЙ</div><div class="tsm muted">Нет CSO/R&D lead. Финансовая модель не готова.</div><div class="tsm" style="color:#5A8A68;margin-top:4px">↳ Найм CSO — первый приоритет. Fractional CFO за 30 дней.</div></div></div>
+    </div>
+    <div class="col">
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div><div class="tlabel mb8" style="color:#5A8A68">Рыночный — НИЗКИЙ</div><div class="tsm muted">B2B cosm. рынок консервативен. Цикл сделки 2–4 мес.</div><div class="tsm" style="color:#5A8A68;margin-top:4px">↳ 3–5 целевых клиентов. LOI до контракта.</div></div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div><div class="tlabel mb8" style="color:#5A8A68">Конкурентный — НИЗКИЙ</div><div class="tsm muted">Нет прямых конкурентов с OxD в РФ сейчас.</div><div class="tsm" style="color:#5A8A68;margin-top:4px">↳ Патент + first-mover + накопление clinical data.</div></div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div><div class="tlabel mb8" style="color:#5A8A68">Геополитический — УПРАВЛЯЕМЫЙ</div><div class="tsm muted">Санкции на NaIO₄ из западных источников.</div><div class="tsm" style="color:#5A8A68;margin-top:4px">↳ Периодат натрия: РФ + Китай. Диверсификация.</div></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S37 CH7 DIVIDER -->
+<div class="slide bg-gf od center" id="s37">
+<div class="col center" style="text-align:center;gap:18px">
+  <div class="tlabel" style="color:rgba(184,146,42,.55);letter-spacing:.2em">Глава VII</div>
+  <div class="td od" style="font-size:62px">Стратегия</div>
+  <div class="ruleg" style="width:70px;margin:0 auto"></div>
+  <div class="tbody od muted" style="max-width:420px;text-align:center">GTM, инвесторы и конкурентная позиция</div>
+  <span class="snb" style="margin-top:18px">37 / 50</span>
+</div>
+</div>
+
+<!-- S38 GTM -->
+<div class="slide bg-paper ol" id="s38">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Go-to-Market</div><div class="th" style="font-size:38px">Стратегия выхода<br>на <em style="color:var(--gold)">рынок</em></div></div><span class="snb">38 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="fi"><div class="tlabel mb8 gold">Фаза 1 — 0–12 мес: Direct B2B Sales</div><div class="tsm muted" style="line-height:1.8">Цель: 3–5 контрактных B2B клиентов.<br>Метод: Белковец — прямые звонки косм. лабораториям.<br>Воронка: NDA → TDS → образцы → LOI → контракт.<br>Каналы: прямой outreach, LinkedIn, профсообщества.</div></div>
+      <div class="fi fig"><div class="tlabel mb8" style="color:#5A8A68">Фаза 2 — 12–24 мес: Выставки + KOL</div><div class="tsm muted" style="line-height:1.8">Экспокосметика, CosmoProf Russia.<br>Партнёрство с дерматологическими клиниками.<br>KOL-дерматологи как амбассадоры в профсообществе.</div></div>
+      <div class="fi"><div class="tlabel mb8 gold">Фаза 3 — 24–36 мес: Vet & Strategic</div><div class="tsm muted">Vet-дистрибьюторы. Косметические холдинги (Natura Siberica, Librederm). Возможная лицензионная схема.</div></div>
+    </div>
+    <div class="col gap16">
+      <div class="card flex1">
+        <div class="tlabel mb16 muted">Воронка B2B продажи</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)"><div class="tsm">Outreach (холодный)</div><div class="tlabel gold">100</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)"><div class="tsm muted">NDA подписан + интерес</div><div class="tlabel gold">20</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)"><div class="tsm muted">Образцы / тестирование</div><div class="tlabel gold">8</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)"><div class="tsm muted">LOI подписан</div><div class="tlabel gold">3–5</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0"><div class="tsm" style="font-weight:500">Контракт</div><div class="tlabel" style="color:#5A8A68">2–3</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S39 INVESTOR MAP -->
+<div class="slide bg-ink od" id="s39">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Карта инвесторов</div><div class="th od" style="font-size:38px">Кто может инвестировать<br>в <em style="color:var(--gold-l)">Regenesis</em></div></div><span class="snb">39 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="col flex1" style="overflow:auto">
+    <div class="invrow"><div class="itier t1">Tier 1</div><div class="col flex1"><div class="tsm od">Сколково — биотех грант до 3 млн руб</div><div class="tsm" style="color:rgba(255,255,255,.3)">Нет dilution. Квартальные дедлайны. Прямая подача.</div></div><div class="tlabel gold">идеально</div></div>
+    <div class="invrow"><div class="itier t1">Tier 1</div><div class="col flex1"><div class="tsm od">Angels с biotech/healthtech background</div><div class="tsm" style="color:rgba(255,255,255,.3)">Чеки 0.5–3 млн. Клубы: НАБА, RBA, Сколково Клуб.</div></div><div class="tlabel gold">идеально</div></div>
+    <div class="invrow"><div class="itier t1">Tier 1</div><div class="col flex1"><div class="tsm od">ФРИИ Pre-Seed программа</div><div class="tsm" style="color:rgba(255,255,255,.3)">1–5 млн руб. Менторинг + инвестиции. Технологический фокус.</div></div><div class="tlabel gold">идеально</div></div>
+    <div class="invrow"><div class="itier t2">Tier 2</div><div class="col flex1"><div class="tsm od">Family Offices НСО / СПб</div><div class="tsm" style="color:rgba(255,255,255,.3)">Региональный biotech. Через личные сети CEO и BD Director.</div></div><div class="tlabel" style="color:#7AAF8A">возможно</div></div>
+    <div class="invrow"><div class="itier t2">Tier 2</div><div class="col flex1"><div class="tsm od">Система VC / Primer Capital</div><div class="tsm" style="color:rgba(255,255,255,.3)">Deeptech/biotech РФ. Требует IP и revenue.</div></div><div class="tlabel" style="color:#7AAF8A">Seed+</div></div>
+    <div class="invrow"><div class="itier t2">Tier 2</div><div class="col flex1"><div class="tsm od">Косметические холдинги (стратегические)</div><div class="tsm" style="color:rgba(255,255,255,.3)">Natura Siberica, Librederm, Splat — при наличии патента и revenue.</div></div><div class="tlabel" style="color:#7AAF8A">Seed+</div></div>
+    <div class="invrow" style="border:none"><div class="itier t3">Tier 3</div><div class="col flex1"><div class="tsm od">РФПИ / Иннополис / Pharma holdings</div><div class="tsm" style="color:rgba(255,255,255,.3)">Требует регуляторного пути, Series A+.</div></div><div class="tlabel" style="color:rgba(255,255,255,.3)">долгосрочно</div></div>
+  </div>
+</div>
+</div>
+
+<!-- S40 MOAT -->
+<div class="slide bg-paper ol" id="s40">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Конкурентная защита</div><div class="th" style="font-size:38px">Как мы строим<br><em style="color:var(--gold)">устойчивый moat</em></div></div><span class="snb">40 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div class="fi fir"><div class="tsm">Текущая защита (слабая): know-how синтеза без патента. Только до момента первого раскрытия TDS.</div></div>
+      <div class="tlabel mb16 gold">Roadmap к сильному moat</div>
+      <div style="padding:10px 0;border-bottom:1px solid var(--border)"><div class="tlabel mb8 gold" style="font-size:9px">LAYER 1 — 6 мес</div><div class="tsm muted">Патент РФ на способ получения. MW + степень окисления + применение в дерматологии.</div></div>
+      <div style="padding:10px 0;border-bottom:1px solid var(--border)"><div class="tlabel mb8 gold" style="font-size:9px">LAYER 2 — 12 мес</div><div class="tsm muted">Clinical data: Study Report n=15+. Трудно воспроизвести без инвестиций и времени.</div></div>
+      <div style="padding:10px 0;border-bottom:1px solid var(--border)"><div class="tlabel mb8 gold" style="font-size:9px">LAYER 3 — 24 мес</div><div class="tsm muted">Долгосрочные контракты B2B. Lock-in через формуляторов.</div></div>
+      <div style="padding:10px 0"><div class="tlabel mb8 gold" style="font-size:9px">LAYER 4 — 36 мес</div><div class="tsm muted">PCT патент + brand в professional cosm. community + patent portfolio.</div></div>
+    </div>
+    <div class="col gap16">
+      <div class="card flex1"><div class="tlabel mb16 muted">Почему сложно скопировать (через 18 мес)</div><div class="tsm" style="line-height:2.2">✓ Патент на специфическую комбинацию параметров<br>✓ 12+ мес клинических данных — time advantage<br>✓ TDS с batch-to-batch consistency<br>✓ Действующие B2B контракты<br>✓ Репутация в professional community<br>✓ Multi-industry — не одна ниша</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S41 POSITIONING -->
+<div class="slide bg-ink od" id="s41">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Позиционирование</div><div class="th od" style="font-size:38px">Regenesis —<br><em style="color:var(--gold-l)">не косметический бренд</em></div></div><span class="snb">41 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g2 flex1">
+    <div class="col gap16">
+      <div style="padding:18px;border:1px solid rgba(197,85,51,.3);background:rgba(197,85,51,.05)"><div class="tlabel mb16" style="color:#C55533">❌ Как НЕ позиционировать</div><div class="tsm od muted" style="line-height:2">«Инновационный крем от псориаза»<br>«Натуральная косметика нового поколения»<br>«Уход за кожей на основе декстрана»<br><br><em style="color:rgba(245,242,235,.4)">Мультипликатор: 2–3×</em></div></div>
+      <div style="padding:18px;border:1px solid rgba(184,146,42,.3);background:rgba(184,146,42,.05)"><div class="tlabel mb16 gold">✓ Как НУЖНО позиционировать</div><div class="tsm od muted" style="line-height:2">«Bioactive ingredient platform»<br>«Модифицированный полисахарид для дерматологии, косметики и ветеринарии»<br>«Ingredient technology company»<br><br><em style="color:var(--gold-l)">Мультипликатор: 8–15×</em></div></div>
+    </div>
+    <div class="col gap16" style="border-left:1px solid rgba(255,255,255,.08);padding-left:24px">
+      <div class="tlabel mb16" style="color:rgba(184,146,42,.55)">Аналоги на глобальном рынке</div>
+      <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="tsm od">Ashland (США) — specialty bio-ingredients</div><div class="tsm muted">EV: $3.5B. Ingredient platform → 12× revenue multiple</div></div>
+      <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="tsm od">Evonik Care (Германия) — cosmetic actives</div><div class="tsm muted">Ingredient B2B → стратегическая продажа косм. холдингу</div></div>
+      <div style="padding:10px 0"><div class="tsm od">Bioiberica (Испания) — bio-ingredients cosm+vet</div><div class="tsm muted">Multi-industry ingredient platform = тот же путь</div></div>
+      <div style="padding:10px;background:rgba(184,146,42,.07);border:1px solid rgba(184,146,42,.2);margin-top:8px"><div class="tsm od goldl">Это рынок, который инвесторы понимают и уважают.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S42 EXIT -->
+<div class="slide bg-paper ol" id="s42">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Exit стратегия</div><div class="th" style="font-size:38px">Как инвестор<br><em style="color:var(--gold)">зарабатывает</em></div></div><span class="snb">42 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g3 flex1">
+    <div class="card col gap16"><div class="tlabel mb8 gold">Сценарий 1 — M&A</div><div class="tnum" style="font-size:38px">5–8 лет</div><div class="tsm muted" style="line-height:1.8">Покупатель: косм. холдинг (Natura Siberica, LVMH beauty, BASF).<br><br>Условие: патент + revenue + clinical data + multi-market.<br><br>Оценка: 8–15× revenue = 300 млн–1,2 млрд руб</div></div>
+    <div class="card col gap16" style="border-color:var(--gold);background:rgba(184,146,42,.03)"><div class="tlabel mb8 gold">Сценарий 2 — Follow-on</div><div class="tnum" style="font-size:38px;color:var(--gold)">3–5 лет</div><div class="tsm muted" style="line-height:1.8">Pre-Seed SAFE конвертируется на Seed (cap 30 млн → оценка 80 млн = 2.7× на cap).<br><br>Seed → Series A: рост оценки 5–8×.<br><br>Суммарный IRR для Pre-Seed: 30–50%+</div></div>
+    <div class="card col gap16"><div class="tlabel mb8 muted">Сценарий 3 — Royalty</div><div class="tnum" style="font-size:38px">2–4 года</div><div class="tsm muted" style="line-height:1.8">Лицензирование патента крупному игроку при сохранении производства.<br><br>Royalty stream: 3–7% от продаж лицензиата.<br><br>Предсказуемый cash flow. Меньший мультипликатор.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- S43 CH8 DIVIDER -->
+<div class="slide bg-gf od center" id="s43">
+<div class="col center" style="text-align:center;gap:18px">
+  <div class="tlabel" style="color:rgba(184,146,42,.55);letter-spacing:.2em">Глава VIII</div>
+  <div class="td od" style="font-size:62px">Action Plan</div>
+  <div class="ruleg" style="width:70px;margin:0 auto"></div>
+  <div class="tbody od muted" style="max-width:420px;text-align:center">Конкретные шаги: 30 / 60 / 90 / 180 / 365 дней</div>
+  <span class="snb" style="margin-top:18px">43 / 50</span>
+</div>
+</div>
+
+<!-- S44 30-60 DAYS -->
+<div class="slide bg-paper ol" id="s44">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Action Plan</div><div class="th" style="font-size:38px">Первые 60 дней</div></div><span class="snb">44 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g2 flex1">
+    <div class="col">
+      <div class="tlabel mb16 gold">Дни 1–30: Юридика + IP + структура</div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot dotgold" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">Регистрация ООО «Regenesis». Распределение долей CEO, BD, CMO.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot dotgold" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">Юрразделение с ЙонираЙ. Подтверждение: IP Орловой на OxD отсутствует.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot dotgold" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">Консультация патентного поверенного. Объём защиты. Подача заявки РФ.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot dotgold" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">Fractional CFO: найм. Начало работы над финмоделью.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0"><div class="dot dotgold" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">NDA шаблон. Первый outreach 10 потенциальных B2B клиентов.</div></div>
+    </div>
+    <div class="col">
+      <div class="tlabel mb16" style="color:#5A8A68">Дни 31–60: R&D + TDS + первые B2B</div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">TDS готов: MW, степень окисления, pH, вязкость, стабильность.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">Партнёр для мини-исследования: кафедра дерматологии НГМУ или частная клиника.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">Образцы 3–5 косм. лабораториям. NDA подписан.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">Финмодель v1: COGS реальный, unit economics, прогноз 3 года.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm">Подача заявки Сколково. Investor deck финализирован с реальными цифрами.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S45 90-180 DAYS -->
+<div class="slide bg-ink od" id="s45">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Action Plan</div><div class="th od" style="font-size:38px">90 и 180 дней</div></div><span class="snb">45 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g2 flex1">
+    <div class="col">
+      <div class="tlabel mb16 gold">Дни 61–90: B2B + Investor Pipeline</div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="dot dotgold" style="flex-shrink:0;margin-top:3px"></div><div class="tsm od muted">Первые 3 LOI подписаны от потенциальных B2B покупателей.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="dot dotgold" style="flex-shrink:0;margin-top:3px"></div><div class="tsm od muted">Мини-исследование запущено n=15–20. Протокол согласован.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="dot dotgold" style="flex-shrink:0;margin-top:3px"></div><div class="tsm od muted">Investor deck финальный. Outreach: 15 angels/VC Tier 1–2.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0"><div class="dot dotgold" style="flex-shrink:0;margin-top:3px"></div><div class="tsm od muted">10 investor calls. Сбор обратной связи. Корректировка pitch.</div></div>
+    </div>
+    <div class="col" style="border-left:1px solid rgba(255,255,255,.08);padding-left:24px">
+      <div class="tlabel mb16" style="color:#7AAF8A">Дни 91–180: Продажи + Закрытие Pre-Seed</div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm od muted">Первые контрактные B2B продажи. Revenue появился.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm od muted">Study Report n=15–20 готов. Передан клиентам и инвесторам.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm od muted">Pre-Seed раунд закрыт. SAFE подписан. Финансирование получено.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0"><div class="dot dotg" style="flex-shrink:0;margin-top:3px"></div><div class="tsm od muted">Найм CSO / R&D Lead. Масштабирование производства.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S46 365 DAYS -->
+<div class="slide bg-paper ol" id="s46">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Action Plan</div><div class="th" style="font-size:38px">12 месяцев:<br>где мы <em style="color:var(--gold)">должны быть</em></div></div><span class="snb">46 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g4 flex1">
+    <div class="card center col" style="text-align:center"><div class="tnum" style="font-size:38px;color:var(--gold)">1</div><div class="tlabel muted" style="margin-top:4px">патент подан</div><div class="tsm muted" style="margin-top:8px">РФ + подготовка к PCT</div></div>
+    <div class="card center col" style="text-align:center"><div class="tnum" style="font-size:38px;color:var(--gold)">3–5</div><div class="tlabel muted" style="margin-top:4px">B2B клиентов</div><div class="tsm muted" style="margin-top:8px">активные контракты</div></div>
+    <div class="card center col" style="text-align:center"><div class="tnum" style="font-size:38px;color:var(--gold)">20+</div><div class="tlabel muted" style="margin-top:4px">участников</div><div class="tsm muted" style="margin-top:8px">Study Report готов</div></div>
+    <div class="card center col" style="text-align:center"><div class="tnum" style="font-size:38px;color:var(--gold)">10–20M</div><div class="tlabel muted" style="margin-top:4px">руб выручка</div><div class="tsm muted" style="margin-top:8px">Seed раунд открыт</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+    <div class="fi fig" style="padding:14px"><div class="tlabel mb8" style="color:#5A8A68">Команда через 12 мес</div><div class="tsm muted">CEO · BD Director · CMO · CSO/R&D Lead · Fractional CFO · Scientific Advisor (дерматолог)</div></div>
+    <div class="fi" style="padding:14px"><div class="tlabel mb8 gold">Seed раунд условия</div><div class="tsm muted">10–20 млн руб · Equity 15–20% · Valuation 50–80 млн · Trigger: revenue + patent + study</div></div>
+  </div>
+</div>
+</div>
+
+<!-- S47 DATA ROOM -->
+<div class="slide bg-ink od" id="s47">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Due Diligence</div><div class="th od" style="font-size:38px">Data Room</div></div><span class="snb">47 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g2 flex1">
+    <div class="col">
+      <div class="tlabel mb16" style="color:rgba(184,146,42,.55)">Готово сейчас</div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="row gap8"><div style="color:#5A8A68">✓</div><div class="tsm od muted">Сертификаты ЙонираЙ (6 шт: ТР ТС + GMP + 4 добровольных)</div></div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="row gap8"><div style="color:#5A8A68">✓</div><div class="tsm od muted">Фото до/после (3 клинических кейса)</div></div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="row gap8"><div style="color:#5A8A68">✓</div><div class="tsm od muted">Профили команды (Белковец, Андреева)</div></div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="row gap8"><div style="color:#5A8A68">✓</div><div class="tsm od muted">Лабораторные данные по составу</div></div></div>
+      <div style="padding:7px 0;margin-bottom:16px"><div class="row gap8"><div style="color:#5A8A68">✓</div><div class="tsm od muted">Investor Deck (данный документ)</div></div></div>
+      <div class="tlabel mb16" style="color:rgba(197,85,51,.7)">Требуется добавить</div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="row gap8"><div style="color:#C55533">✗</div><div class="tsm od muted">Финансовая модель (COGS, P&L, cashflow 3 года)</div></div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="row gap8"><div style="color:#C55533">✗</div><div class="tsm od muted">TDS / SDS на OxD сырьё</div></div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="row gap8"><div style="color:#C55533">✗</div><div class="tsm od muted">Патентная заявка</div></div></div>
+      <div style="padding:7px 0"><div class="row gap8"><div style="color:#C55533">✗</div><div class="tsm od muted">Study Report n=15+</div></div></div>
+    </div>
+    <div class="col gap8" style="border-left:1px solid rgba(255,255,255,.08);padding-left:24px">
+      <div class="tlabel mb16" style="color:rgba(255,255,255,.35)">Полная структура Data Room</div>
+      <div class="tsm od muted" style="line-height:2.3">📁 1. Корпоративные документы<br>&nbsp;&nbsp;— Устав ООО, кэп-таблица<br><br>📁 2. Технология<br>&nbsp;&nbsp;— TDS сырья, синтетическая схема, лаб. протоколы<br><br>📁 3. IP<br>&nbsp;&nbsp;— Патентная заявка / поиск, trade secret документация<br><br>📁 4. Клинические данные<br>&nbsp;&nbsp;— Study Report, фото до/после<br><br>📁 5. Финансы<br>&nbsp;&nbsp;— Financial model, use of funds детально<br><br>📁 6. Рынок<br>&nbsp;&nbsp;— Анализ конкурентов, LOI от клиентов<br><br>📁 7. Команда<br>&nbsp;&nbsp;— CV всех членов, рекомендации</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S48 ONE PAGER -->
+<div class="slide bg-paper ol" id="s48">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">One Pager</div><div class="th" style="font-size:38px">Regenesis — краткая версия</div></div><span class="snb">48 / 50</span></div>
+  <div class="rule mb24"></div>
+  <div class="g4" style="gap:14px;margin-bottom:14px">
+    <div class="card center col" style="text-align:center"><div class="tlabel muted mb8">Стадия</div><div class="tnum" style="font-size:22px;color:var(--gold)">Pre-Seed</div></div>
+    <div class="card center col" style="text-align:center"><div class="tlabel muted mb8">Запрос</div><div class="tnum" style="font-size:22px;color:var(--gold)">1.5–3M руб</div></div>
+    <div class="card center col" style="text-align:center"><div class="tlabel muted mb8">Структура</div><div class="tnum" style="font-size:22px;color:var(--gold)">SAFE</div></div>
+    <div class="card center col" style="text-align:center"><div class="tlabel muted mb8">Cap</div><div class="tnum" style="font-size:22px;color:var(--gold)">25–30M руб</div></div>
+  </div>
+  <div class="g2 flex1">
+    <div class="col gap8">
+      <div class="fi"><div class="tlabel mb8 gold">Продукт</div><div class="tsm muted">Биоактивное сырьё на основе окисленного декстрана. Ingredient platform для косметики, дерматологии, ветеринарии.</div></div>
+      <div class="fi fig"><div class="tlabel mb8" style="color:#5A8A68">Доказательства</div><div class="tsm muted">3 клинических кейса. Лаб. данные. Малосерийное производство активно. Proof через ЙонираЙ.</div></div>
+      <div class="fi"><div class="tlabel mb8 gold">Команда</div><div class="tsm muted">CEO Илья · BD Белковец (biotech B2B, Covid тест-системы) · CMO Андреева (маркетинг 25 лет, AURA-BIZ)</div></div>
+    </div>
+    <div class="col gap8">
+      <div class="fi"><div class="tlabel mb8 gold">Use of Funds</div><div class="tsm muted">35% R&D · 25% IP/юридика · 40% Sales & BD</div></div>
+      <div class="fi"><div class="tlabel mb8 gold">Milestone за Pre-Seed</div><div class="tsm muted">Патент + TDS + 3 LOI + Study Report n=15+ + первые B2B → Seed раунд</div></div>
+      <div class="fi fig"><div class="tlabel mb8" style="color:#5A8A68">Return для инвестора</div><div class="tsm muted">SAFE → конвертация на Seed (3–4× на cap). M&A с косм. холдингом при IP + revenue. IRR 30–50%+.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S49 TOP 20 Q -->
+<div class="slide bg-slate od" id="s49">
+<div class="full pad col">
+  <div class="row jbetween vcenter mb24"><div><div class="tlabel gold mb8">Q&A Preparation</div><div class="th od" style="font-size:38px">ТОП-20 вопросов<br><em style="color:var(--gold-l)">инвестора</em></div></div><span class="snb">49 / 50</span></div>
+  <div class="ruled mb24"></div>
+  <div class="g2 flex1" style="overflow:auto">
+    <div class="col">
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:#C55533;font-size:8px">КРИТИЧНЫЙ</div><div class="tsm od">Кто владелец IP на OxD? Патент подан?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:#C55533;font-size:8px">КРИТИЧНЫЙ</div><div class="tsm od">Покажите финмодель. Сколько стоит 1 кг?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:#C55533;font-size:8px">КРИТИЧНЫЙ</div><div class="tsm od">Почему 50 млн? Как считали оценку?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:#BA7517;font-size:8px">ВАЖНЫЙ</div><div class="tsm od">В чём уникальность именно вашего OxD?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:#BA7517;font-size:8px">ВАЖНЫЙ</div><div class="tsm od">Кто покупает сырьё? Есть LOI?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:#BA7517;font-size:8px">ВАЖНЫЙ</div><div class="tsm od">Фото без протокола — не доказательство. Что измеряли?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:#BA7517;font-size:8px">ВАЖНЫЙ</div><div class="tsm od">Орловой нет — как разделили права?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:rgba(255,255,255,.3);font-size:8px">СТАНДАРТНЫЙ</div><div class="tsm od muted">Возможно ли масштабировать производство?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:rgba(255,255,255,.3);font-size:8px">СТАНДАРТНЫЙ</div><div class="tsm od muted">Batch-to-batch consistency — как обеспечиваете?</div></div>
+      <div style="padding:7px 0"><div class="tlabel mb4" style="color:rgba(255,255,255,.3);font-size:8px">СТАНДАРТНЫЙ</div><div class="tsm od muted">Regulatory путь в медицину — срок и стоимость?</div></div>
+    </div>
+    <div class="col" style="border-left:1px solid rgba(255,255,255,.08);padding-left:18px">
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:#BA7517;font-size:8px">ВАЖНЫЙ</div><div class="tsm od">Конкуренты? Почему не HA, не CMC?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:#BA7517;font-size:8px">ВАЖНЫЙ</div><div class="tsm od">Каков exit для нас как инвесторов?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:rgba(255,255,255,.3);font-size:8px">СТАНДАРТНЫЙ</div><div class="tsm od muted">Как используете деньги? Детально?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:rgba(255,255,255,.3);font-size:8px">СТАНДАРТНЫЙ</div><div class="tsm od muted">Есть TDS / SDS на сырьё?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:rgba(255,255,255,.3);font-size:8px">СТАНДАРТНЫЙ</div><div class="tsm od muted">Нет CSO — кто отвечает за науку?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:rgba(255,255,255,.3);font-size:8px">СТАНДАРТНЫЙ</div><div class="tsm od muted">Почему декстран, а не другой полисахарид?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:rgba(255,255,255,.3);font-size:8px">СТАНДАРТНЫЙ</div><div class="tsm od muted">Кто ваши первые 3 клиента? Назовите?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:rgba(255,255,255,.3);font-size:8px">СТАНДАРТНЫЙ</div><div class="tsm od muted">Если патент не выдадут — что меняется?</div></div>
+      <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)"><div class="tlabel mb4" style="color:rgba(255,255,255,.3);font-size:8px">СТАНДАРТНЫЙ</div><div class="tsm od muted">Санкции на NaIO₄ — риски поставок?</div></div>
+      <div style="padding:7px 0"><div class="tlabel mb4" style="color:rgba(255,255,255,.3);font-size:8px">СТАНДАРТНЫЙ</div><div class="tsm od muted">Почему именно сейчас? Что изменилось?</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- S50 CLOSING -->
+<div class="slide bg-ink od" id="s50">
+<div class="full pad col jbetween" style="padding:52px 72px">
+  <div class="row jbetween vcenter"><span class="tlabel gold" style="letter-spacing:.2em">REGENESIS</span><span class="snb">50 / 50</span></div>
+  <div>
+    <div class="tlabel mb16" style="color:rgba(245,242,235,.32)">Следующий шаг</div>
+    <div class="td od" style="font-size:66px;max-width:700px">Давайте назначим<br><em style="color:var(--gold-l)">30-минутный call</em></div>
+    <div class="dl"></div>
+    <div class="tbody od muted" style="max-width:500px;margin-top:10px">Готовы показать лабораторные данные, производство и обсудить структуру сделки. Data Room — по запросу под NDA.</div>
+  </div>
+  <div>
+    <div class="g3" style="gap:24px;margin-bottom:28px">
+      <div><div class="tlabel mb8" style="color:rgba(245,242,235,.3)">CEO</div><div class="tsm od">Илья [Фамилия]</div><div class="tsm muted">[Телефон / email]</div></div>
+      <div><div class="tlabel mb8" style="color:rgba(245,242,235,.3)">BD Director</div><div class="tsm od">Белковец Владимир</div><div class="tsm muted">+7 921 300-99-69</div><div class="tsm muted">@BVSSiberia</div></div>
+      <div><div class="tlabel mb8" style="color:rgba(245,242,235,.3)">CMO</div><div class="tsm od">Андреева Анастасия</div><div class="tsm muted">+7 911 212-37-42</div><div class="tsm muted">andreeva@aura-biz.ru</div></div>
+    </div>
+    <div class="ruled"></div>
+    <div class="tlabel" style="color:rgba(245,242,235,.18);padding-top:14px">Конфиденциально · Pre-Seed 2025 · Regenesis · Bioactive Ingredient Platform</div>
+  </div>
+</div>
+</div>
+
+</div><!-- /deck -->
+<div id="nav">
+  <span class="brand">Regenesis</span>
+  <div style="display:flex;align-items:center;gap:14px">
+    <span id="counter" class="tlabel">01 / 50</span>
+    <div style="display:flex;gap:6px">
+      <button onclick="go(-1)">&#8592;</button>
+      <button onclick="go(1)">&#8594;</button>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+let cur=0;const tot=50;
+const slides=document.querySelectorAll('.slide');
+const counter=document.getElementById('counter');
+const bar=document.getElementById('pbar');
+function go(d){
+  slides[cur].classList.remove('active');
+  slides[cur].classList.add('exit');
+  const prev=cur;
+  cur=(cur+d+tot)%tot;
+  setTimeout(()=>slides[prev].classList.remove('exit'),550);
+  slides[cur].classList.add('active');
+  counter.textContent=String(cur+1).padStart(2,'0')+' / '+tot;
+  bar.style.width=((cur+1)/tot*100)+'%';
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')go(1);
+  if(e.key==='ArrowLeft')go(-1);
+});
+let tx=0;
+document.getElementById('deck').addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+document.getElementById('deck').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(dx<0?1:-1);});
+</script>
+</body>
+</html>
